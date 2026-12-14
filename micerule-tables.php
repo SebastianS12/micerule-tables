@@ -11,7 +11,7 @@
 *
 * @wordpress-plugin
 * Plugin Name:       Micerule Tables
-* Version:           2.20
+* Version:           2.21
 * Author:            Sebastian Regitz
 */
 
