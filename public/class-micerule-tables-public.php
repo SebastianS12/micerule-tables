@@ -256,6 +256,9 @@ class Micerule_Tables_Public {
 		//loaded by the account page, see AccountTabsController
 		wp_register_style('micerule-account-tabs', plugin_dir_url( __FILE__ ).'css/accountTabs.css', array(), $this->version);
 
+		//loaded by the shortcode judging_panel
+		wp_register_style('micerule-committee', plugin_dir_url( __FILE__ ).'css/committee.css', array(), $this->version);
+
 		//loaded by the shortcode table_search
 		wp_register_script('micerule-table-search', plugin_dir_url( __FILE__ ).'js/tableSearch.js', array(), $this->version, true );
 		wp_register_style('micerule-table-search', plugin_dir_url( __FILE__ ).'css/tableSearch.css', array(), $this->version);
@@ -274,3 +277,4 @@ require_once plugin_dir_path(__FILE__).'partials/registrationFee-Shortcode.php';
 require_once plugin_dir_path(__FILE__).'partials/officer-Shortcode.php';
 require_once plugin_dir_path(__FILE__).'partials/membershipRates-Shortcode.php';
 require_once plugin_dir_path(__FILE__).'partials/tableSearch-Shortcode.php';
+require_once plugin_dir_path(__FILE__).'partials/committee-Shortcode.php';

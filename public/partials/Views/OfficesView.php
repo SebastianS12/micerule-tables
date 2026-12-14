@@ -8,7 +8,7 @@ class OfficesView{
         $html .= "<input type='hidden' name='micerule_offices_user' value='".$userID."' data-executive-flag='".(OfficesService::hasExecutiveFlag($userID) ? "1" : "0")."'>";
         $html .= "<ul class='wppb-checkboxes'>";
         $html .= self::getCheckboxHtml("micerule_is_judge", "1", "Is judge", OfficesService::isJudge($userID));
-        $html .= self::getCheckboxHtml("micerule_is_executive", "1", "Is on the Executive Committee", OfficesService::isExecutive($userID), OfficesService::holdsAnyOffice($userID));
+        $html .= self::getCheckboxHtml("micerule_is_executive", "1", "Is on the Executive Committee", OfficesService::isExecutive($userID), OfficesService::holdsExecutiveOffice($userID));
         $html .= "</ul></li>";
 
         $html .= "<li class='wppb-form-field wppb-heading'><h4 class='extra_field_heading'>Offices</h4></li>";
@@ -36,13 +36,13 @@ class OfficesView{
             $holdersHtml .= " <button type='button' class='unassign-office' data-office='".$office->value."' data-user-id='".(int) $holder->ID."'>Unassign</button></span>";
         }
 
-        return self::getCheckboxHtml("micerule_offices[]", $office->value, $office->getDisplayString(), $isHolder, !$isHolder && !OfficesService::hasFreeSeat($office), $holdersHtml);
+        return self::getCheckboxHtml("micerule_offices[]", $office->value, $office->getDisplayString(), $isHolder, !$isHolder && !OfficesService::hasFreeSeat($office), $holdersHtml, $office->isExecutive() ? " data-executive='1'" : "");
     }
 
-    private static function getCheckboxHtml(string $name, string $value, string $label, bool $checked, bool $disabled = false, string $suffixHtml = ""): string
+    private static function getCheckboxHtml(string $name, string $value, string $label, bool $checked, bool $disabled = false, string $suffixHtml = "", string $attributesHtml = ""): string
     {
         $id = "micerule-".sanitize_html_class($name)."-".$value;
-        $html = "<li><input type='checkbox' class='custom_field_checkbox' id='".$id."' name='".$name."' value='".$value."'".($checked ? " checked" : "").($disabled ? " disabled" : "").">";
+        $html = "<li><input type='checkbox' class='custom_field_checkbox' id='".$id."' name='".$name."' value='".$value."'".$attributesHtml.($checked ? " checked" : "").($disabled ? " disabled" : "").">";
         $html .= "<label for='".$id."' class='wppb-rc-value'>".esc_html($label)."</label>".$suffixHtml."</li>";
 
         return $html;

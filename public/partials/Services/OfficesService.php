@@ -12,10 +12,9 @@ class OfficesService{
         return get_user_meta($userID, self::JUDGE_KEY, true) === "1";
     }
 
-    //Everyone who holds an office is on the Executive Committee
     public static function isExecutive(int $userID): bool
     {
-        return self::holdsAnyOffice($userID) || self::hasExecutiveFlag($userID);
+        return self::holdsExecutiveOffice($userID) || self::hasExecutiveFlag($userID);
     }
 
     public static function hasExecutiveFlag(int $userID): bool
@@ -81,13 +80,50 @@ class OfficesService{
         return in_array($userID, self::getHolderIDs($office), true);
     }
 
-    public static function holdsAnyOffice(int $userID): bool
+    public static function holdsExecutiveOffice(int $userID): bool
     {
-        foreach(Office::cases() as $office){
-            if(self::holdsOffice($userID, $office)) return true;
+        foreach(self::getOffices($userID) as $office){
+            if($office->isExecutive()) return true;
         }
 
         return false;
+    }
+
+    public static function getOffices(int $userID): array
+    {
+        return array_values(array_filter(Office::cases(), fn($office) => self::holdsOffice($userID, $office)));
+    }
+
+    //Sorted by last name
+    public static function getJudges(): array
+    {
+        return self::sortByLastName(self::getFlaggedUsers(self::JUDGE_KEY));
+    }
+
+    //Officers in the order of the enum, then the others sorted by last name
+    public static function getExecutives(): array
+    {
+        $executives = array();
+        foreach(Office::cases() as $office){
+            if(!$office->isExecutive()) continue;
+            foreach(self::sortByLastName(self::getHolders($office)) as $user) $executives[$user->ID] ??= $user;
+        }
+        foreach(self::sortByLastName(self::getFlaggedUsers(self::EXECUTIVE_KEY)) as $user) $executives[$user->ID] ??= $user;
+
+        return array_values($executives);
+    }
+
+    private static function getFlaggedUsers(string $key): array
+    {
+        return get_users(array('meta_key' => $key, 'meta_value' => "1"));
+    }
+
+    private static function sortByLastName(array $users): array
+    {
+        $getSortName = fn($user) => remove_accents(self::getProfileField($user, 'last_name')." ".self::getProfileField($user, 'first_name'));
+        usort($users, fn($a, $b) => strcasecmp($getSortName($a), $getSortName($b)));
+
+        return $users;
     }
 
     public static function hasFreeSeat(Office $office): bool

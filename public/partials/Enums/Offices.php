@@ -27,6 +27,12 @@ enum Office: string{
         };
     }
 
+    //Everyone who holds one of these offices is on the Executive Committee
+    public function isExecutive(): bool
+    {
+        return $this !== self::SCRUTINEER;
+    }
+
     //How many members can hold the office at the same time
     public function getSeats(): int
     {
