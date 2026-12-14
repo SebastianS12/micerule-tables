@@ -1,0 +1,28 @@
+/* Same lines as the tables of the theme. !important: the theme styles all lists */
+.judging-panel {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.judging-panel li {
+	margin: 0 !important;
+	padding: 6px 24px;
+	border-top: 1px solid #fff;
+	line-height: 1.4em;
+	list-style: none !important;
+}
+
+/* full line above the last name of an odd number */
+.judging-panel li:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+@media (max-width: 767px) {
+	.judging-panel li {
+		padding: 6px 12px;
+		font-size: 14.7px;
+	}
+}

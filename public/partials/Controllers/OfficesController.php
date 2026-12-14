@@ -39,8 +39,9 @@ class OfficesController{
         OfficesService::setJudge($userID, isset($request['micerule_is_judge']));
 
         $selectedOffices = (array) ($request['micerule_offices'] ?? array());
-        //The checkbox is disabled and not submitted if an office is selected
-        if(count($selectedOffices) === 0) OfficesService::setExecutiveFlag($userID, isset($request['micerule_is_executive']));
+        //The checkbox is disabled and not submitted if an office of the Executive is selected
+        $selectedExecutiveOffices = array_filter(Office::cases(), fn($office) => $office->isExecutive() && in_array($office->value, $selectedOffices, true));
+        if(count($selectedExecutiveOffices) === 0) OfficesService::setExecutiveFlag($userID, isset($request['micerule_is_executive']));
 
         foreach(Office::cases() as $office){
             if(!in_array($office->value, $selectedOffices, true)){

@@ -7,10 +7,10 @@ jQuery(document).ready(function($){
     executiveWithoutOffice = executive.prop('checked');
   });
 
-  //Everyone who holds an office is on the Executive Committee
+  //Everyone who holds one of these offices is on the Executive Committee
   offices.on('change', function(){
-    var holdsOffice = offices.filter(":checked").length > 0;
-    executive.prop('disabled', holdsOffice).prop('checked', holdsOffice || executiveWithoutOffice);
+    var holdsExecutiveOffice = offices.filter(":checked[data-executive]").length > 0;
+    executive.prop('disabled', holdsExecutiveOffice).prop('checked', holdsExecutiveOffice || executiveWithoutOffice);
   });
 
   $(".micerule-offices").on('click', ".unassign-office", function(){
