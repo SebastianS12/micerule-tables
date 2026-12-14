@@ -27,8 +27,9 @@ function micerule_shortcode_judges($atts){
   foreach($judgeCollection as $judgeModel){
     $html .= "<span>".$judgeModel->judge_name.":  ";
       foreach($judgeModel->sections() as $judgeSectionModel){
-        $section = Section::from($judgeSectionModel->section);
-        $html .= $section->getDisplayStringPlural().", ";
+        //Events of earlier years have judges for BIS, it isn't a section
+        $section = Section::tryFrom($judgeSectionModel->section);
+        $html .= ($section?->getDisplayStringPlural() ?? esc_html(strtoupper($judgeSectionModel->section))).", ";
       }
       $html = rtrim($html, ', ');
 

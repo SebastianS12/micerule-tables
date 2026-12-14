@@ -100,7 +100,7 @@ class EntryBookService{
                 }else{
                     foreach($juniorRegistrationCollection as $juniorRegistration){
                         if($juniorRegistration->order() !== null){
-                            if($juniorRegistration->order()->registration() !== null){
+                            if($juniorRegistration->order()->registration() !== null && $juniorRegistration->order()->entry() !== null){
                                 $registrationOrder = $juniorRegistration->order();
                                 $rowPlacementData = new RowPlacementData($classIndexModel->id, $classIndexModel->placements, 0, new Collection(), 0, new Collection());
                                 $optionalClassData[$className]['entries'][] = $juniorClassRowService->prepareRowData($registrationOrder->entry(), $registrationOrder->registration()->user_name, $rowPlacementData, $age, $section, $viewModel->pastDeadline);
