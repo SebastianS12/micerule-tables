@@ -38,6 +38,11 @@ function micerule_deadline_meta_box_html_callback(){
 }
 
 
+//html callback for cup show meta box
+function micerule_cup_show_meta_box_html_callback($post){
+  echo CupShowsView::getMetaBoxHtml((int) $post->ID);
+}
+
 //html callback for Meta Box Event Breeds
 function micerule_event_breed_meta_box_html_callback(){
   require_once plugin_dir_path( __FILE__ ) . 'templates/micerule-tables-event-breeds-display.php';

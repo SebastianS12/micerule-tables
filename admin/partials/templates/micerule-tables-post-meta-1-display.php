@@ -101,9 +101,17 @@ function getFancierSelectHtml($fancierName, $selectName){
     $html .= $user->display_name;
     $html .= "</option>";
   }
+  $html .= getMissingOptionHtml($fancierName, array_column($users, 'display_name'));
   $html .= "</select>";
 
   return $html;
+}
+
+//Fanciers without an account and renamed varieties have to stay in the menu, updating the event would delete them otherwise
+function getMissingOptionHtml($value, array $options){
+  if(!isset($value) || $value === "" || in_array($value, $options)) return "";
+
+  return "<option value='".esc_attr($value)."' selected='selected'>".esc_html($value)."</option>";
 }
 
 function getVarietySelectHtml($breeds, $varietyName, $selectName){
@@ -114,6 +122,7 @@ function getVarietySelectHtml($breeds, $varietyName, $selectName){
     $html .= $breed['name'];
     $html .= "</option>";
   }
+  $html .= getMissingOptionHtml($varietyName, array_merge(array("No Record"), array_column($breeds, 'name')));
   $html .= "</select>";
 
   return $html;

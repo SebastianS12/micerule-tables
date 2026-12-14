@@ -150,3 +150,20 @@ input[type=checkbox]{
 #postbox-container-1{
     order:3;
 }
+
+/* Cup show */
+#cupShowSelect{
+    margin-left:12px;
+}
+
+.cup-show-cups{
+    width:100%;
+}
+
+.cup-show-cups th{
+    text-align:left;
+}
+
+.cup-show-cups td{
+    padding:2px 12px 2px 0;
+}

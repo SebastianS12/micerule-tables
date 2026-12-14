@@ -1,24 +1,55 @@
 /**
-* Calls 'lbTables' to collect the html and chart data and displays everything
-*
-* Called on Page Load
+* Draws the chart of the current season, the page contains its data.
+* Calls 'lbTables' to collect the html and chart data of another season and displays everything
 *
 */
 jQuery(document).ready(function($){
   google.charts.load('current', {'packages':['corechart']});
-  var chartDataJson = JSON.stringify("");
+  var chartDataJson = "";
   var chartMobileLegendHtml = "";
+  var isChartLoaded = false;
 
   if($("#chart").length){
-    google.charts.setOnLoadCallback(appendLeaderBoardData);
+    //the tables would cover it inside the bar with the season select
+    $("#spinner-div").appendTo("body");
+
+    //Google Charts waits until the page is loaded completely, the tables don't have to
+    google.charts.setOnLoadCallback(function(){
+      isChartLoaded = true;
+      showChart();
+    });
+
+    //The page shows the current season. Browsers can restore another selection when a page is reloaded
+    if($("#seasonSelect").val().split("/")[0] === miceruleCurrentSeason.seasonStartDate){
+      chartDataJson = miceruleCurrentSeason.chart;
+      chartMobileLegendHtml = miceruleCurrentSeason.chartLegend;
+    }else{
+      appendLeaderBoardData();
+    }
+
+    //makes Chart responsive
+    $(window).resize(showChart);
 
     $("#seasonSelect").on('change',function(){
       appendLeaderBoardData();
     });
+
+    //link of the cup winners, shown while the current season has none. The seasons are sorted from newest to oldest
+    $(document).on('click', '.previous-season', function(event){
+      event.preventDefault();
+      var cups = document.getElementById("lbCups");
+      var position = cups.getBoundingClientRect().top;
+      $("#seasonSelect").prop("selectedIndex", 1);
+      //the other tables change their height, stay at the cup winners
+      appendLeaderBoardData(function(){
+        window.scrollBy({top: document.getElementById("lbCups").getBoundingClientRect().top - position, behavior: "instant"});
+      });
+    });
   }
 
-  function appendLeaderBoardData(){
+  function appendLeaderBoardData(onLoaded){
     var time = $("#seasonSelect").val();
+    $("#spinner-div").show();
     jQuery.ajax({
       type: 'POST',
       url: my_ajax_obj.ajax_url,
@@ -28,38 +59,43 @@ jQuery(document).ready(function($){
         time: time,
       },
       success: function (data) {
-        $("#lbTopTwenty").replaceWith(data.split("||")[0]);
-        $("#lbBIS").replaceWith(data.split("||")[1]);
-        $("#lbVarieties").replaceWith(data.split("||")[2]);
-        chartDataJson = data.split("||")[3];
-        drawChart(chartDataJson);
-        chartMobileLegendHtml = data.split("||")[4];
-  
-        $("#lbSectionLeaders").replaceWith(data.split("||")[5]);
-  
-        if(window.innerWidth<767){
-          $(window).trigger('resize');
-        }
+        showLeaderBoardData(data);
+        if(typeof onLoaded === "function") onLoaded();
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         alert(errorThrown);
-      }
-  
-    });
-  
-    //makes Chart responsive
-    $(window).resize(function(){
-      if(window.innerWidth<767){
-        console.log(chartMobileLegendHtml);
-        drawChart(chartDataJson);
-        $("#chart").append(chartMobileLegendHtml);
-      }else{
-        drawChart(chartDataJson);
+      },
+      complete: function () {
+        $("#spinner-div").hide();
       }
     });
   }
-  
-  
+
+  function showLeaderBoardData(data){
+    var parts = data.split("||");
+    $("#lbTopTwenty").replaceWith(parts[0]);
+    $("#lbBIS").replaceWith(parts[1]);
+    $("#lbVarieties").replaceWith(parts[2]);
+    chartDataJson = parts[3];
+    chartMobileLegendHtml = parts[4];
+    $("#lbSectionLeaders").replaceWith(parts[5]);
+    $("#lbCups").replaceWith(parts[6]);
+
+    if(window.innerWidth<767){
+      $(window).trigger('resize');
+    }else{
+      showChart();
+    }
+  }
+
+  //The data or Google Charts can be loaded first
+  function showChart(){
+    if(!isChartLoaded || chartDataJson === "") return;
+
+    drawChart(chartDataJson);
+    if(window.innerWidth<767) $("#chart").append(chartMobileLegendHtml);
+  }
+
   //draws Chart with the data from the lbTables ajax call
   function drawChart(chartDataJson) {
     var chartData = JSON.parse(chartDataJson)
@@ -74,7 +110,6 @@ jQuery(document).ready(function($){
       data.addRow([chartData[i]['variety_name'], parseInt(chartData[i]['times_won'])]);
       colours[i] = { color: chartData[i]['colour']};
       circleFill.push(chartData[i]['css_class']);
-      console.log(chartData[i]['css_class']);
     }
   
   
@@ -102,10 +137,21 @@ jQuery(document).ready(function($){
       var iteration = 0;
       $("#chart").find("svg").find("circle").each(function () {
         $(this).attr("class",circleFill[iteration]);
+        loadIcon(circleFill[iteration]);
         iteration++;
       });
     });
   
     chart.draw(data, options);
+  }
+
+  //The page contains a pattern for each breed icon, only those in the chart are needed
+  function loadIcon(id){
+    var pattern = document.getElementById(id);
+    var image = pattern ? pattern.querySelector("image[data-href]") : null;
+    if(!image) return;
+
+    image.setAttribute("href", image.getAttribute("data-href"));
+    image.removeAttribute("data-href");
   }
 });

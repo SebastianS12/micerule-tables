@@ -9,6 +9,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Enums/Tables.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Enums/Sections.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Enums/OptionalClasses.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Enums/Offices.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Enums/CupShows.php';
 
 require_once plugin_dir_path(__FILE__) . 'core/database/Collection.php';
 require_once plugin_dir_path(__FILE__) . 'core/database/Model.php';
@@ -51,6 +52,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Repositories/EntryRepository.
 require_once plugin_dir_path(__FILE__) . 'partials/Repositories/ShowClassesRepository.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Repositories/UserRegistrationsRepository.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Repositories/AwardsRepository.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Repositories/ShowMiceRepository.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Repositories/PrizeCardsRepository.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Repositories/JudgesRepository.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Repositories/BreedsRepository.php';
@@ -77,6 +79,8 @@ require_once plugin_dir_path(__FILE__) . 'partials/Models/EntryModel.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Models/PlacementModel.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Models/NextPenNumberModel.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Models/PrizeCards.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Models/ShowMouse.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Models/Cup.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Models/PlacementReport.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Models/ClassComment.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Models/GeneralComment.php';
@@ -120,6 +124,8 @@ require_once plugin_dir_path(__FILE__) . 'partials/Services/LocationSecretariesS
 require_once plugin_dir_path(__FILE__) . 'partials/Services/AccountLinkService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/OfficesService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/OfficeTermsService.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Services/CupRankingService.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Services/CupShowsService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/PhoneNumberService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/ShowOptionsService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/ShowClassesService.php';
@@ -177,6 +183,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Views/JudgesReportView.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Views/ShowOptionsView.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Views/AdminTabsView.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Views/OfficesView.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Views/CupShowsView.php';
 
 require_once plugin_dir_path(__FILE__) . 'partials/DataLoaders/AbstractDataLoader.php';
 require_once plugin_dir_path(__FILE__) . 'partials/DataLoaders/ChallengeIndexDataLoader.php';

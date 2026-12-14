@@ -146,6 +146,8 @@ class Micerule_Tables_Admin{
 
     wp_enqueue_script('changeAge',plugin_dir_url( __FILE__ ) . 'js/changeAge.js',array('jquery', 'micerule-select2'),$this->version, true);
 
+    wp_enqueue_script('cupShow',plugin_dir_url( __FILE__ ) . 'js/cupShow.js',array('jquery', 'micerule-select2'),$this->version, true);
+
     wp_enqueue_script('showPSelect',plugin_dir_url( __FILE__ ) . 'js/showPSelect.js',array('jquery'),$this->version, true);
 
     wp_enqueue_script('addShortcode',plugin_dir_url( __FILE__ ) . 'js/addShortcode.js',array('jquery'),$this->version, true);
@@ -262,6 +264,13 @@ class Micerule_Tables_Admin{
       'normal',
       'high');
 
+      add_meta_box('em-event-micerule-cup-show',
+      'Cup Show',
+      'micerule_cup_show_meta_box_html_callback',
+      EM_POST_TYPE_EVENT,
+      'normal',
+      'high');
+
       add_meta_box('em-event-micerule-table-deadline',
       'Deadline Select',
       'micerule_deadline_meta_box_html_callback',
@@ -307,6 +316,11 @@ class Micerule_Tables_Admin{
 
       if(isset($_POST['micerule_table_data_deadline']))
         EventDeadlineService::saveEventDeadline($post_id, $_POST['micerule_table_data_deadline']);
+
+      if(isset($_POST['micerule_cup_show_box'])){
+        $cupShow = isset($_POST['micerule_is_cup_show']) ? CupShow::tryFrom((string) ($_POST['micerule_cup_show'] ?? '')) : null;
+        CupShowsService::save($post_id, $cupShow, wp_unslash((array) ($_POST['micerule_cup_winners'] ?? array())));
+      }
     }
   }
 
@@ -324,6 +338,7 @@ class Micerule_Tables_Admin{
         'acf-group_5c63295147efb',
         'em-event-micerule-table-deadline',
         'em-event-micerule-table',
+        'em-event-micerule-cup-show',
         'micerule_tables',
         'submitdiv',
       ) ),
