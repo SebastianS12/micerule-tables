@@ -17,18 +17,32 @@ class JudgesService{
         $judgeCollection = $this->judgesRepository->getAll()->with([JudgeSectionModel::class], ['id'], ['judge_id'], [$this->judgesSectionsRepository])->groupByUniqueKey("judge_no");
 
         foreach ($eventJudgesData as $judgeNo => $judgeData) {
+            if(!isset($judgeData['user_id'])) continue;
+
             $judgeModel = $judgeCollection[$judgeNo];
-            if (isset($judgeData['name']) && $judgeData['name'] != ""){
-                if(!isset($judgeModel)){
-                    $judgeModel = JudgeModel::create($eventPostID, $judgeNo, $judgeData['name']);
-                }else{
-                    $judgeModel->judge_name = $judgeData['name'];
-                }
-                $this->saveJudgeData($judgeModel, $judgeData);
-            }else{
+            if($judgeData['user_id'] === ""){
                 if(isset($judgeModel)){
                     $this->judgesRepository->remove($judgeModel);
                 }
+                continue;
+            }
+
+            //"keep" is submitted for a judge without an account
+            if($judgeData['user_id'] !== "keep"){
+                $user = get_userdata((int) $judgeData['user_id']);
+                if($user === false) continue;
+
+                $judgeName = html_entity_decode($user->display_name, ENT_QUOTES);
+                if(!isset($judgeModel)){
+                    $judgeModel = JudgeModel::create($eventPostID, $judgeNo, $judgeName, $user->ID);
+                }else if($judgeModel->user_id !== $user->ID){
+                    $judgeModel->judge_name = $judgeName;
+                    $judgeModel->user_id = $user->ID;
+                }
+            }
+
+            if(isset($judgeModel)){
+                $this->saveJudgeData($judgeModel, $judgeData);
             }
         }
     }

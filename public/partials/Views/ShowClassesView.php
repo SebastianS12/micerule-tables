@@ -65,6 +65,9 @@ class ShowClassesView{
         }
         $html .= "</tbody>";
         $html .= "</table>";
+        if ($viewModel->canEditShowClasses) {
+            $html .= "<button type = 'button' id = 'optionalAddButton' class = 'addBreedButton'>Add Class</button>";
+        }
         $html .= "</div>";
 
         return $html;

@@ -24,7 +24,7 @@ class JudgesRepository implements IRepository{
 
         $collection = new Collection();
         foreach($judgesQueryResult as $row){
-            $judgeModel = JudgeModel::createWithID($row['id'], $row['event_post_id'], $row['judge_no'], $row['judge_name']);
+            $judgeModel = JudgeModel::createWithID($row['id'], $row['event_post_id'], $row['judge_no'], $row['judge_name'], $row['user_id'] ?? null);
             $collection->add($judgeModel);
         }
 
@@ -36,9 +36,9 @@ class JudgesRepository implements IRepository{
     {
         global $wpdb;
         if(isset($judgeModel->id)){
-            $wpdb->update($wpdb->prefix.Table::JUDGES->value, array('event_post_id' => $judgeModel->event_post_id, 'judge_no' => $judgeModel->judge_no, 'judge_name' => $judgeModel->judge_name), array('id' => $judgeModel->id));
+            $wpdb->update($wpdb->prefix.Table::JUDGES->value, array('event_post_id' => $judgeModel->event_post_id, 'judge_no' => $judgeModel->judge_no, 'judge_name' => $judgeModel->judge_name, 'user_id' => $judgeModel->user_id), array('id' => $judgeModel->id));
         }else{
-            $wpdb->insert($wpdb->prefix.Table::JUDGES->value, array('event_post_id' => $judgeModel->event_post_id, 'judge_no' => $judgeModel->judge_no, 'judge_name' => $judgeModel->judge_name));
+            $wpdb->insert($wpdb->prefix.Table::JUDGES->value, array('event_post_id' => $judgeModel->event_post_id, 'judge_no' => $judgeModel->judge_no, 'judge_name' => $judgeModel->judge_name, 'user_id' => $judgeModel->user_id));
             $judgeModel->id = $wpdb->insert_id;
         }
 

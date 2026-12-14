@@ -10,7 +10,7 @@ class JudgesReportView
         $html = "<div class = 'judgesReport content' style = 'display: none'>";
 
         foreach($viewModel->judgeGeneral as $judgeData){
-            if($viewModel->userName == $judgeData['judgeName'] || $viewModel->canAdmin){
+            if($judgeData['isCurrentUser'] || $viewModel->canAdmin){
                 $html .= "<table>";
                 $html .= self::getJudgeReportHeaderHtml($judgeData, $viewModel->showName, $viewModel->date);
 

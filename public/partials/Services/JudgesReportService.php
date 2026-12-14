@@ -7,9 +7,8 @@ class JudgesReportService{
         $eventMetaData = EventProperties::getEventMetaData($eventPostID);
         $showName = $eventMetaData['event_name'];
         $date = date("d F Y", strtotime($eventMetaData['event_start_date']));
-        $userName =  wp_get_current_user()->display_name;
         $canAdmin = current_user_can('administrator');
-        $viewModel = new JudgesReportViewModel($showName, $date, $userName, $canAdmin);
+        $viewModel = new JudgesReportViewModel($showName, $date, $canAdmin);
 
         $judgeCollection = $this->loadJudges($eventPostID);
         $generalCommentRepository = new GeneralCommentRepository($eventPostID);
@@ -33,7 +32,7 @@ class JudgesReportService{
         foreach($judgeCollection as $judgeModel){
             $commentID = (isset($judgeModel->{GeneralComment::class}) && $judgeModel->comment !== null) ? $judgeModel->comment->id : null;
             $comment = (isset($judgeModel->{GeneralComment::class}) && $judgeModel->comment !== null) ? $judgeModel->comment->comment : "";
-            $viewModel->addJudgeComment($judgeModel->judge_name, $judgeModel->id, $commentID, $comment);
+            $viewModel->addJudgeComment($judgeModel->judge_name, $judgeModel->id, $commentID, $comment, PermissionHelper::isCurrentUser($judgeModel->user_id));
 
             foreach($judgeModel->sections() as $judgeSectionModel){
                 $viewModel->addJudgeSection($judgeModel->judge_name, $judgeSectionModel->section);

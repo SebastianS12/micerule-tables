@@ -1,7 +1,5 @@
 <?php
 global $wpdb;
-//Get Uploads for Select
-require_once plugin_dir_path(__FILE__) . '../getUploads.php';
 $defaultPath = get_home_url() . "/wp-content/themes/Divi-child/Assets/spacer.gif";
 //Get Breeds from Options Database
 $breeds = $wpdb->get_results("SELECT * FROM " . $wpdb->prefix . "micerule_breeds WHERE name != 'No Record' ORDER BY name ASC", ARRAY_A);
@@ -15,14 +13,8 @@ $breeds = $wpdb->get_results("SELECT * FROM " . $wpdb->prefix . "micerule_breeds
   <div class="micerule-header">
     <div class="manageIcons" style="display:block">
       <select name="deleteUpload" id="deleteUpload">
-        <option value="">Select upload to delete</option>
-        <?php
-        foreach ($uploads as $value) {
-          $iconName = basename($value, "." . pathinfo($value)['extension']); ?>
-          <option value="<?php echo $value; ?>"><?php echo $iconName; ?></option>
-        <?php
-        }
-        ?>
+        <option value="">Select unused icon to delete</option>
+        <?php echo BreedIcons::getOptionsHtml(BreedIcons::getUnused()); ?>
       </select>
       <button id="deleteIcon">Delete</button>
       <div class='uploader-area' id='upload-area-multiple'>

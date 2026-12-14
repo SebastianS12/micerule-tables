@@ -1,15 +1,11 @@
 <?php
 /*
-*	deletes given icon file 
+*	deletes given icon file, if it isn't used by a breed
 *
 */
 
-global $post;
-$iconPath = $_POST['path'];
-if (issest($iconPath)) {
-	$deleteFile = $_POST['path'];
-	$path = parse_url($deleteFile, PHP_URL_PATH);
-	$fullPath = get_home_path() . $path;
-	wp_delete_file($fullPath);
-}
+$fileName = basename(wp_unslash($_POST['path'] ?? ""));
+if(!BreedIcons::delete($fileName))
+	wp_die("The icon could not be deleted. Icons that are used by a breed can't be deleted.", 409);
+
 wp_die();

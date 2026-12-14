@@ -72,6 +72,7 @@ jQuery(document).ready(function ($) {
   function deleteIcon(){
     var iconPath = $("#deleteUpload").select2('data')[0].id;
     if (iconPath != "") {
+      if (!confirm("Delete this icon? This can't be undone.")) return;
       jQuery.ajax({
         type: 'POST',
         url: my_ajax_obj.ajax_url,
@@ -84,7 +85,7 @@ jQuery(document).ready(function ($) {
           location.reload();
         },
         error: function (XMLHttpRequest, textStatus, errorThrown) {
-          alert(errorThrown);
+          alert(XMLHttpRequest.responseText || errorThrown);
         }
       });
     } else {

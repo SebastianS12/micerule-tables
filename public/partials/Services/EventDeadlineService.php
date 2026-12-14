@@ -16,7 +16,7 @@ class EventDeadlineService{
     public static function convert(): void
     {
       global $wpdb;
-      foreach($wpdb->get_results("SELECT * FROM sm1_micerule_event_deadline", ARRAY_A) as $row){
+      foreach($wpdb->get_results("SELECT * FROM ".$wpdb->prefix."micerule_event_deadline", ARRAY_A) as $row){
         update_post_meta($row['event_post_id'], "micerule_event_deadline", $row['event_deadline']);
       }
     }

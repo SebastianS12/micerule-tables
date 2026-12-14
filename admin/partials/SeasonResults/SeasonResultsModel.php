@@ -63,6 +63,17 @@ class SeasonResultsModel {
         $wpdb->insert($wpdb->prefix.'micerule_result_tables', $data);
     }
 
+    public function updateSeasonTableVisibility($id, $visible){
+        global $wpdb;
+        return $wpdb->update(
+            $wpdb->prefix.'micerule_result_tables',
+            ['seasonTable' => (int) $visible],
+            ['mrtable_id' => $id],
+            ['%d'],
+            ['%d']
+        ) !== false;
+    }
+
     public function deleteSeasonTable($id){
         global $wpdb;
         $wpdb->delete($wpdb->prefix.'micerule_result_tables', ['mrtable_id' => $id]);

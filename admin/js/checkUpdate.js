@@ -1,24 +1,14 @@
-/**
-* Updates Season Table and sets or unsets the Table to displayed on Leaderboards, when
-* Show on Leaderboard box is checked or unchecked 
-*
-* 'updateTable' goes through all Events in time span of the season
-*  and accumulates the points again
-*
-*
-*/
 jQuery(document).ready(function($){
   $(".checkUpdate").on('change',function(){
-    var id= $(this).val();
-    if($("#Check"+id).prop('checked')){
-      var checked = 1;
-    }else{
-      var checked = 0;
-      console.log($(this).val());
-    }
+    var checkbox = $(this);
+    var id = checkbox.val();
+    var checked = checkbox.prop('checked') ? 1 : 0;
+
+    checkbox.prop('disabled', true);
     jQuery.ajax({
       type: 'POST',
       url: my_ajax_obj.ajax_url,
+      dataType: 'json',
       data: {
         _ajax_nonce: my_ajax_obj.nonce,
         action: 'updateTable',
@@ -26,11 +16,18 @@ jQuery(document).ready(function($){
         checked: checked,
       },
       success: function (data) {
-        console.log(data);
-
+        if (!data.success) {
+          checkbox.prop('checked', !checked);
+          alert(data.data && data.data.message ? data.data.message : 'The season table could not be updated.');
+        }
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
-        alert(errorThrown);
+        checkbox.prop('checked', !checked);
+        var response = XMLHttpRequest.responseJSON;
+        alert(response && response.data && response.data.message ? response.data.message : errorThrown);
+      },
+      complete: function () {
+        checkbox.prop('disabled', false);
       }
     });
   });

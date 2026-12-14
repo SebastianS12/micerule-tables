@@ -7,6 +7,8 @@
 */
 
 function leaderBoard_results(){
+	//every leaderboard page has the season select, but the other parts can also be plain html in the page content
+	wp_enqueue_script('lbTables');
 	$html = LeaderboardView::getSeasonSelectHtml();
 	return $html;
 

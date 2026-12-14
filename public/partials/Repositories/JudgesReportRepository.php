@@ -74,7 +74,7 @@ class JudgesReportRepository{
                     LEFT JOIN {$wpdb->prefix}micerule_show_judges_class_comments COMMENTS ON INDICES.id = COMMENTS.class_index_id
                     UNION
                     SELECT location_id, INDICES.section, challenge_name as class_name, challenge_index as class_index, INDICES.id as index_id, age, "" as comment, NULL as comment_id, "Section Challenge" as prize, entry_count
-                    FROM sm1_micerule_show_challenges_indices INDICES
+                    FROM {$wpdb->prefix}micerule_show_challenges_indices INDICES
                     LEFT JOIN SectionRegistrationCount ON INDICES.id = SectionRegistrationCount.count_index_id
                     ) AS ClassData
                     INNER JOIN {$wpdb->prefix}micerule_event_judges_sections JudgesSections ON ClassData.section = JudgesSections.section
@@ -151,7 +151,7 @@ class JudgesReportRepository{
         global $wpdb;
         $query = <<<SQL
                     SELECT Reports.id, Placements.id as placement_id, class_index, Placements.placement, user_name, gender, class_name, Indices.age, comment
-                    FROM sm1_micerule_show_class_placements Placements
+                    FROM {$wpdb->prefix}micerule_show_class_placements Placements
                     INNER JOIN {$wpdb->prefix}micerule_show_entries Entries ON Placements.entry_id = Entries.id
                     INNER JOIN {$wpdb->prefix}micerule_show_user_registrations Registrations ON Entries.class_registration_id = Registrations.class_registration_id
                     INNER JOIN {$wpdb->prefix}micerule_show_classes_indices Indices ON Placements.index_id = Indices.id
@@ -168,7 +168,7 @@ class JudgesReportRepository{
         global $wpdb;
         $query = <<<SQL
                     SELECT Reports.id, Placements.id as placement_id, class_index, Placements.placement, user_name, gender, class_name, variety_name, Indices.age, comment
-                    FROM sm1_micerule_show_class_placements Placements
+                    FROM {$wpdb->prefix}micerule_show_class_placements Placements
                     INNER JOIN {$wpdb->prefix}micerule_show_entries Entries ON Placements.entry_id = Entries.id
                     INNER JOIN {$wpdb->prefix}micerule_show_user_registrations Registrations ON Entries.class_registration_id = Registrations.class_registration_id
                     INNER JOIN {$wpdb->prefix}micerule_show_classes_indices Indices ON Placements.index_id = Indices.id

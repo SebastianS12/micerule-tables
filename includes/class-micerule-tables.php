@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.0';
+    $this->version = '2.1';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -64,6 +64,9 @@ class Micerule_Tables{
     $this->loader->add_action( 'add_meta_boxes', $plugin_admin, 'micerule_add_meta_box' );
     //$this->loader->add_action( 'add_meta_boxes', $plugin_admin, 'micerule_add_deadline_meta_box' );
     $this->loader->add_action('add_meta_boxes', $plugin_admin, 'micerule_add_breeds_meta_box');
+
+    $this->loader->add_action('init', AccountLinkService::class, 'migrate');
+    $this->loader->add_action('admin_notices', AccountLinkService::class, 'showAdminNotice');
 
     $this->loader->add_action('save_post',$plugin_admin,'micerule_save_metabox_data');
   }

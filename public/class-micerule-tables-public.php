@@ -27,11 +27,13 @@ require_once plugin_dir_path(__FILE__) . 'core/Router/Router.php';
 require_once plugin_dir_path(__FILE__) . 'core/Router/Logger.php';
 
 require_once plugin_dir_path(__FILE__) . 'core/Utils/Script.php';
+require_once plugin_dir_path(__FILE__) . 'core/Utils/Libraries.php';
 require_once plugin_dir_path(__FILE__) . 'core/Utils/ScriptLoader.php';
 
 require_once plugin_dir_path(__FILE__) . 'partials/Helpers/JudgeFormatter.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Helpers/LocationHelper.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Helpers/PermissionHelper.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Helpers/RoutePermission.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Helpers/JuniorHelper.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Helpers/FancierNameFormatter.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Helpers/EventHelper.php';
@@ -114,6 +116,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Services/AbsenteesService.php
 require_once plugin_dir_path(__FILE__) . 'partials/Services/EditEntryBookService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/EventDeadlineService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/LocationSecretariesService.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Services/AccountLinkService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/ShowOptionsService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/ShowClassesService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/IndicesService.php';
@@ -224,7 +227,11 @@ class Micerule_Tables_Public {
 	* @since    1.0.0
 	*/
 	public function enqueue_scripts() {
-		wp_enqueue_script('lbTables', plugin_dir_url( __FILE__ ).'js/lbTables.js', array( 'jquery' ), $this->version, false );
+		$scriptLoader = new ScriptLoader();
+		$scriptLoader->registerScripts();
+
+		//loaded by the chart shortcode
+		wp_register_script('lbTables', plugin_dir_url( __FILE__ ).'js/lbTables.js', array( 'jquery', 'micerule-google-charts' ), $this->version, false );
 
 		$title_nonce = wp_create_nonce('lbTables');
 		wp_localize_script('lbTables','my_ajax_obj',array(
@@ -232,9 +239,6 @@ class Micerule_Tables_Public {
 			'nonce'    => $title_nonce,
 
 		));
-
-		$scriptLoader = new ScriptLoader();
-		$scriptLoader->registerScripts();
 	}
 
 	public function lbTables(){

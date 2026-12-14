@@ -7,13 +7,13 @@ function showRegistrationFee(){
   $numberFormatter->setAttribute(NumberFormatter::FRACTION_DIGITS, 2);
 
   $html = "<div class='entry-fee-wrapper'>";
-  $html .= "<div class = 'entry-fee-wrapper'>";
-  $html .= "<h1 class='blockentry' style= 'font-family: Bree Serif; color: #926939; display: flex; vertical-align: middle; text-align: center; font-size: 46px; font-weight: bold'>";
+  $html .= "<div class = 'admit-one-wrapper'>";
+  $html .= "<h1 class='blockentry'>";
   $html .= $numberFormatter->formatCurrency((float)$showOptionsModel->registration_fee, "GBP");
   $html .= "</h1>";
-  $html .= getAuctionFeeHtml($showOptionsModel, $numberFormatter);
-  $html .= "<h1>PRIZE MONEY</h1>";
   $html .= "</div>";
+  $html .= getAuctionFeeHtml($showOptionsModel, $numberFormatter);
+  $html .= "<h3>PRIZE MONEY</h3>";
   $html .= getStandardPrizeMoneyHtml($showOptionsModel, $numberFormatter);
   $html .= getSectionPrizeMoneyHtml($showOptionsModel, $numberFormatter);
   $html .= getGrandChallengePrizeMoneyHtml($showOptionsModel, $numberFormatter);
