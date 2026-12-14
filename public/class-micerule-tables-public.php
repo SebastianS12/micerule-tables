@@ -154,6 +154,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Controllers/EntrySummaryContr
 require_once plugin_dir_path(__FILE__) . 'partials/Controllers/ShowOptionsController.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Controllers/AdminTabsController.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Controllers/OfficesController.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Controllers/AccountTabsController.php';
 
 require_once plugin_dir_path(__FILE__) . 'partials/Views/FancierEntriesView.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Views/EntrySummaryView.php';
@@ -249,6 +250,9 @@ class Micerule_Tables_Public {
 		wp_register_script('editOffices', plugin_dir_url( __FILE__ ).'js/editOffices.js', array( 'jquery', 'route' ), $this->version, true );
 		wp_localize_script('editOffices', 'miceruleOffices', array('nonce' => wp_create_nonce('wp_rest')));
 		wp_register_style('micerule-offices', plugin_dir_url( __FILE__ ).'css/offices.css', array(), $this->version);
+
+		//loaded by the account page, see AccountTabsController
+		wp_register_style('micerule-account-tabs', plugin_dir_url( __FILE__ ).'css/accountTabs.css', array(), $this->version);
 	}
 
 	public function lbTables(){

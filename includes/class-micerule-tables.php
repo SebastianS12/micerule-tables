@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.5';
+    $this->version = '2.6';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -84,6 +84,15 @@ class Micerule_Tables{
     $this->loader->add_filter('wppb_after_form_fields', OfficesController::class, 'appendFields');
     $this->loader->add_action('wppb_edit_profile_success', OfficesController::class, 'saveFields', 10, 3);
     $this->loader->add_filter('wppb_edit_other_users_dropdown_query_args', OfficesController::class, 'includeAdministrators', 10, 2);
+
+    //select the user on the Membership and Payments tabs of the account page
+    $this->loader->add_action('pms_member_account_before_subscriptions_tab', AccountTabsController::class, 'showUserSelect');
+    $this->loader->add_action('pms_member_account_before_payments_tab', AccountTabsController::class, 'showUserSelect');
+    $this->loader->add_filter('wppb_edit_other_users_dropdown_query_args', AccountTabsController::class, 'includeAdministrators', 10, 2);
+    foreach(array('action_renewal', 'action_change', 'action_cancel', 'action_pause', 'action_resume', 'action_update_payment_method', 'pending_retry_payment') as $action){
+      $this->loader->add_filter('pms_output_subscription_plan_'.$action, AccountTabsController::class, 'hideActionOfOtherUser', 100);
+    }
+    $this->loader->add_filter('pms_output_subscription_plan_action_abandon', AccountTabsController::class, 'replaceActionOfOtherUser', 100, 3);
 
     //before other plugins log or change the email
     $this->loader->add_filter('wp_mail', OfficesController::class, 'insertOfficerNames', 1);

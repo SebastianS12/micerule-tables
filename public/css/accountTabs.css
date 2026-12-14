@@ -1,0 +1,7 @@
+/* Same as the theme does for the other account tabs */
+#select2-wppb-subscriptions-user-to-edit-container,
+#select2-wppb-payments-user-to-edit-container {
+	height: 100%;
+	display: flex;
+	align-items: center;
+}
