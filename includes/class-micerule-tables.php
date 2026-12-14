@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.7';
+    $this->version = '2.8';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -100,6 +100,11 @@ class Micerule_Tables{
     $this->loader->add_action('pre_user_query', UserListingController::class, 'sortLifeMembersFirst');
     $this->loader->add_filter('wppb_userlisting_get_merge_tags', UserListingController::class, 'addMergeTags', 10, 2);
     $this->loader->add_filter('mustache_variable_member_since', UserListingController::class, 'getMemberSince', 10, 4);
+
+    //messages of restricted pages
+    foreach(ContentRestrictionController::getSanitizeHooks() as $hook){
+      $this->loader->add_filter($hook, ContentRestrictionController::class, 'restoreMessage', 10, 2);
+    }
 
     //before other plugins log or change the email
     $this->loader->add_filter('wp_mail', OfficesController::class, 'insertOfficerNames', 1);

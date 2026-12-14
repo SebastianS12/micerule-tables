@@ -156,6 +156,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Controllers/AdminTabsControll
 require_once plugin_dir_path(__FILE__) . 'partials/Controllers/OfficesController.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Controllers/AccountTabsController.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Controllers/UserListingController.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Controllers/ContentRestrictionController.php';
 
 require_once plugin_dir_path(__FILE__) . 'partials/Views/FancierEntriesView.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Views/EntrySummaryView.php';
