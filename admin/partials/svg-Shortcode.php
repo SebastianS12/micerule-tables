@@ -22,7 +22,8 @@ function getSvg(){
         $html .="<svg>";
         $html .="<defs>";
         $html .="<pattern id ='".$id."'width='100%' height='100%' x='4%' y='-2%' patternUnits='objectBoundingBox' patternTransform='scale(0.999)'>";
-        $html .="<image href='".$iconUrl['icon_url']."'width='50' height='50'>";
+        //lbTables.js loads the icons that are in the chart
+        $html .="<image data-href='".$iconUrl['icon_url']."' width='50' height='50'>";
         $html .="</svg>";
       }
       $html .= "</div>";

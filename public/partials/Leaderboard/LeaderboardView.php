@@ -14,6 +14,26 @@ class LeaderboardView
         return $html;
     }
 
+    //The parts of the leader board. Joined with "||" they are the answer for lbTables.js
+    public static function getSeasonParts(int $seasonStartDate, int $seasonEndDate): array
+    {
+        return array(
+            'topTwenty' => self::getTopTwentyHtml($seasonStartDate, $seasonEndDate),
+            'bis' => self::getSeasonBISWinnerHtml($seasonStartDate, $seasonEndDate),
+            'varieties' => self::getVarietyPopularityHtml($seasonStartDate, $seasonEndDate),
+            'chart' => json_encode(LeaderboardController::getBISVarietyChartData($seasonStartDate, $seasonEndDate)),
+            'chartLegend' => self::getMobileChartLegendHtml($seasonStartDate, $seasonEndDate),
+            'sectionLeaders' => self::getSeasonSectionLeaderHtml($seasonStartDate, $seasonEndDate),
+            'cups' => self::getSeasonCupWinnersHtml($seasonStartDate, $seasonEndDate),
+        );
+    }
+
+    //Same loader as in the entry book
+    public static function getLoaderHtml(): string
+    {
+        return "<img src='".get_stylesheet_directory_uri()."/Assets/mouse-loader.svg' alt=''>";
+    }
+
     public static function getTopTwentyHtml($seasonStartDate, $seasonEndDate)
     {
         $topTwentyData = LeaderboardController::getTopTwentyData($seasonStartDate, $seasonEndDate);
@@ -56,7 +76,6 @@ class LeaderboardView
         $html .= "</table>";
         $html .= "</div>";
         $html .= "</div>";
-        $html .= "||";
 
         return $html;
     }
@@ -188,7 +207,6 @@ class LeaderboardView
         $html .= "</table>";
         $html .= "</div>";
         $html .= "</div>";
-        $html .= "||";
 
         return $html;
     }
