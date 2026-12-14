@@ -30,3 +30,5 @@ Route::get(RegistrationTablesController::class, "registrations", "updateRegistra
 Route::post(ShowReportPostController::class, "showPost", "createPost", ["eventPostID"], RoutePermission::administrator(...));
 
 Route::get(AdminTabsController::class, "adminTabs", "getViewHtml", ["eventPostID"]);
+
+Route::delete(OfficesController::class, "offices", "unassign", ["office", "userID"], RoutePermission::administrator(...));

@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.1';
+    $this->version = '2.2';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -78,6 +78,12 @@ class Micerule_Tables{
     $this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
     $this->loader->add_action('wp_ajax_lbTables',$plugin_public,'lbTables');
     $this->loader->add_action('wp_ajax_nopriv_lbTables',$plugin_public,'lbTables');
+
+    //judge, Executive and office fields in the profile form
+    $this->loader->add_action('wppb_form_args_before_output', OfficesController::class, 'rememberForm');
+    $this->loader->add_filter('wppb_after_form_fields', OfficesController::class, 'appendFields');
+    $this->loader->add_action('wppb_edit_profile_success', OfficesController::class, 'saveFields', 10, 3);
+    $this->loader->add_filter('wppb_edit_other_users_dropdown_query_args', OfficesController::class, 'includeAdministrators', 10, 2);
   }
 
   public function initRouter(): void
