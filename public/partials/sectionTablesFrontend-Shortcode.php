@@ -4,6 +4,8 @@ function sectionTablesFrontend($atts)
 {
   global $post;
 
+  ScriptLoader::enqueueShowScripts();
+
   $user = wp_get_current_user();
   $userName = $user->display_name;
 

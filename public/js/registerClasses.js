@@ -33,6 +33,8 @@ function registerClasses(){
     },
     error: function(xhr, status, error) {
       console.error('AJAX Error:', error);
+      $("#spinner-div").hide();
+      alert("Your entries could not be saved. The registration deadline may have passed, or you may need to log in again.");
     }
   });
 }

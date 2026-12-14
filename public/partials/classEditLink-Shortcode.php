@@ -4,16 +4,16 @@ function classEditLink($atts){
   global $post;
   global $wpdb;
 
-  $locationSecretaries = LocationSecretariesService::getLocationSecretaries(LocationHelper::getIDFromEventPostID($post->ID));//get_post_meta($locationPostID, 'micerule_data_location_secretaries',true);
+  $locationID = LocationHelper::getIDFromEventPostID($post->ID);
   $classEditLink = EventProperties::getClassEditLink($post->ID);
 
   $locationSecretaryNameString = "";
-  foreach($locationSecretaries as $locationSecretaryName){
-      $locationSecretaryNameString .= $locationSecretaryName.", ";
+  foreach(LocationSecretariesService::getNames($locationID) as $locationSecretaryName){
+      $locationSecretaryNameString .= esc_html($locationSecretaryName).", ";
   }
 
   $html = "";
-  if(is_user_logged_in() && (in_array(wp_get_current_user()->display_name, $locationSecretaries) || current_user_can('administrator'))){
+  if(PermissionHelper::canEditShowClasses($locationID)){
     $html .= "<div id = 'show-sec-message'>";
     $html .= "<p>".$locationSecretaryNameString." you can edit your classes <a href='".$classEditLink."'>here</a>. Only you can see this message</p>";
     $html .= "</div>";

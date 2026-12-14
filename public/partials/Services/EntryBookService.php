@@ -134,7 +134,7 @@ class EntryBookService{
 
         $classIndexModel = $classIndexRepository->getByID($newClassIndexID);
         $registrations = $classIndexModel->registrations();
-        $userRegistration = $registrations->get("user_name", $registrationModel->user_name);
+        $userRegistration = $registrations->where("event_post_id", $registrationModel->event_post_id)->get("user_name", $registrationModel->user_name);
         $userRegistrationID = ($userRegistration !== null) ? $userRegistration->id : $userRegistrationsRepository->addRegistration($registrationModel->event_post_id, $registrationModel->user_name, $newClassIndexID);
         $registrationOrderID = $registrationOrderRepository->addRegistration($userRegistrationID, current_time('mysql'));
         $entry->registration_order_id = $registrationOrderID;
@@ -154,7 +154,7 @@ class EntryBookService{
         $registrations = $classIndexModel->registrations();
         $nextPenNumberModel = $classIndexModel->nextPenNumber();
         if($nextPenNumberModel !== null){
-            $userRegistration = $registrations->get("user_name", $userName);
+            $userRegistration = $registrations->where("event_post_id", $eventPostID)->get("user_name", $userName);
             $userRegistrationID = ($userRegistration !== null) ? $userRegistration->id : $userRegistrationsRepository->addRegistration($eventPostID, $userName, $classIndexID);
             $registrationOrderID = $registrationOrderRepository->addRegistration($userRegistrationID, current_time('mysql'));
             $entryModel = EntryModel::create($registrationOrderID, $nextPenNumberModel->next_pen_number, $classIndexModel->showClass()->class_name, false, true, false);

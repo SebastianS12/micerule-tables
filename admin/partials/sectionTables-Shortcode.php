@@ -3,6 +3,7 @@
 function sectionTables(){
   global $post;
 
+  ScriptLoader::enqueueShowScripts();
   $locationID = LocationHelper::getIDFromLocationPostID($post->ID);
   return ShowOptionsView::getSectionTablesHtml($locationID);
 }

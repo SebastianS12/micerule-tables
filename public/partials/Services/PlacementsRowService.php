@@ -1,7 +1,7 @@
 <?php
 
 class PlacementsRowService{
-    public function prepareEntryPlacementData(EntryModel $entry, Prize $prize, Collection $lowerPlacements, Collection $currentPlacements, Prize $higherPrize, int $indexID, string $age, Prize $lowerPrice = null){
+    public function prepareEntryPlacementData(EntryModel $entry, Prize $prize, Collection $lowerPlacements, Collection $currentPlacements, Prize $higherPrize, int $indexID, string $age, ?Prize $lowerPrice = null){
         $entryPlacementData = array();
 
         $entryPlacementData['sectionBestDisabled'] = (PlacementsService::entryInPlacements($entry, $higherPrize)) ? "disabled" : "";

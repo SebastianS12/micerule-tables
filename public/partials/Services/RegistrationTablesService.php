@@ -32,7 +32,7 @@ class RegistrationTablesService{
 
         $showClassesModels = $this->showClassesRepository->getAll()->with([ClassIndexModel::class], ["id"], ['class_id'], [$this->classIndexRepository]);
 
-        $registrationCountCollection = ($viewModel->showRegistrationInput) ? $this->registrationCountRepository->getUserRegistrationCounts($userName) : $this->registrationCountRepository->getAll();
+        $registrationCountCollection = ($viewModel->showRegistrationInput) ? $this->registrationCountRepository->getUserRegistrationCounts(html_entity_decode($userName)) : $this->registrationCountRepository->getAll();
 
         ModelHydrator::mapAttribute($showClassesModels->{ClassIndexModel::class}, $registrationCountCollection, "registrationCount", "class_index", "index_number","entry_count", 0);
         ModelHydrator::mapAttribute($challengeIndexModelCollection, $registrationCountCollection, "registrationCount", "challenge_index", "index_number", "entry_count", 0);

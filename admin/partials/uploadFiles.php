@@ -16,6 +16,4 @@ foreach ($_FILES as $value) { //go through selected files
   }
 }
 
-echo var_dump($upload_dir);
-
 wp_die();

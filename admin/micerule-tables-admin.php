@@ -3,6 +3,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/ResultTable.php';
 require_once plugin_dir_path(__FILE__) . 'partials/EventJudges.php';
 require_once plugin_dir_path(__FILE__) . 'partials/LocationSecretaries.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Breed.php';
+require_once plugin_dir_path(__FILE__) . 'partials/BreedIcons.php';
 require_once plugin_dir_path(__FILE__) . 'partials/SeasonResults/SeasonResultsController.php';
 require_once plugin_dir_path(__FILE__) . 'partials/SeasonResults/SeasonResultsModel.php';
 require_once plugin_dir_path(__FILE__) . 'partials/SeasonResults/SeasonResultsView.php';
@@ -39,29 +40,37 @@ class Micerule_Tables_Admin{
 
 
 
-  public function enqueue_scripts() {
+  //Scripts are only needed on the Season Results and Breed Settings pages and when editing an event
+  private function needsScripts($hook){
+    global $menu_page;
 
+    $screen = get_current_screen();
+    return $hook == $menu_page || $screen->id === "season-results_page_mr_tables_breedSettings" || ($screen->base === "post" && $screen->post_type === "event");
+  }
 
+  public function enqueue_scripts($hook) {
+    if(!$this->needsScripts($hook)) return;
+
+    Libraries::register();
+    foreach(array('micerule-select2', 'micerule-flatpickr', 'micerule-jquery-ui') as $style){
+      wp_enqueue_style($style);
+    }
+    wp_enqueue_script('jquery-ui-dialog');
 
     //-----------datePicker-----------------------
-    wp_enqueue_script( 'jquery-ui-datepicker' );
-
-    wp_register_style( 'jquery-ui', 'https://code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css' );
-    wp_enqueue_style( 'jquery-ui' );
-
-    wp_enqueue_script('datePicker',plugin_dir_url( __FILE__ ) . 'js/datePicker.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('datePicker',plugin_dir_url( __FILE__ ) . 'js/datePicker.js',array('jquery', 'jquery-ui-datepicker', 'micerule-flatpickr'),$this->version, true);
     //--------------------------------------------
 
     //------------Colour Picker---------------------------
     wp_enqueue_style( 'wp-color-picker' );
-    wp_enqueue_script( 'colourPicker', plugin_dir_url(__FILE__ ).'js/colorPicker.js', array( 'wp-color-picker' ), $this->plugin_name, true );
+    wp_enqueue_script( 'wp-color-picker' );
     //----------------------------------------------------
 
 
     //------------Create Table----------------------------
-    wp_enqueue_script('tableCreate',plugin_dir_url( __FILE__ ) . 'js/tableCreate.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('tableCreate',plugin_dir_url( __FILE__ ) . 'js/tableCreate.js',array('jquery'),$this->version, true);
 
-    $title_nonce = wp_create_nonce('tableCreate');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('tableCreate','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
@@ -70,9 +79,9 @@ class Micerule_Tables_Admin{
     //--------------------------------------------
 
     //------------------deleteTable----------------
-    wp_enqueue_script('deleteTable',plugin_dir_url( __FILE__ ) . 'js/deleteTable.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('deleteTable',plugin_dir_url( __FILE__ ) . 'js/deleteTable.js',array('jquery'),$this->version, true);
 
-    $title_nonce = wp_create_nonce('deleteTable');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('deleteTable','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
@@ -81,12 +90,12 @@ class Micerule_Tables_Admin{
     //---------------------------------------------
 
     //---------------------breedPopover----------------------------
-    wp_enqueue_script('breedPopover',plugin_dir_url( __FILE__ ) . 'js/breedPopover.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('breedPopover',plugin_dir_url( __FILE__ ) . 'js/breedPopover.js',array('jquery', 'micerule-select2'),$this->version, true);
     //--------------------------------------------------------------+
     //---------------------updateBreed----------------------------
-    wp_enqueue_script('updateBreed',plugin_dir_url( __FILE__ ) . 'js/updateBreed.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('updateBreed',plugin_dir_url( __FILE__ ) . 'js/updateBreed.js',array('jquery', 'micerule-select2'),$this->version, true);
 
-    $title_nonce = wp_create_nonce('updateBreed');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('updateBreed','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
@@ -95,7 +104,7 @@ class Micerule_Tables_Admin{
     //--------------------------------------------------------------
 
     //------------------deleteBreed----------------
-    $title_nonce = wp_create_nonce('deleteBreed');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('deleteTable','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
@@ -104,9 +113,9 @@ class Micerule_Tables_Admin{
     //---------------------------------------------
 
     //-------------------addBreed------------------
-    wp_enqueue_script('addBreed',plugin_dir_url( __FILE__ ) . 'js/addBreed.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('addBreed',plugin_dir_url( __FILE__ ) . 'js/addBreed.js',array('jquery', 'micerule-select2'),$this->version, true);
 
-    $title_nonce = wp_create_nonce('addBreed');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('addBreed','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
@@ -114,39 +123,39 @@ class Micerule_Tables_Admin{
     //---------------------------------------------
 
     //--------------------manageIcons-----------------------------
-    wp_enqueue_script('manageIcons',plugin_dir_url( __FILE__ ) . 'js/manageIcons.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('manageIcons',plugin_dir_url( __FILE__ ) . 'js/manageIcons.js',array('jquery', 'micerule-select2'),$this->version, true);
 
-    $title_nonce = wp_create_nonce('breedAdd');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('deleteIcon','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
     ));
 
-    $title_nonce = wp_create_nonce('uploadFiles');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('uploadFiles','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
     ));
     //---------------------------------------------
 
-    wp_enqueue_script('toggleTable',plugin_dir_url( __FILE__ ) . 'js/toggleTable.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('toggleTable',plugin_dir_url( __FILE__ ) . 'js/toggleTable.js',array('jquery'),$this->version, true);
 
-    wp_enqueue_script('addRow',plugin_dir_url( __FILE__ ) . 'js/addRow.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('addRow',plugin_dir_url( __FILE__ ) . 'js/addRow.js',array('jquery'),$this->version, true);
 
-    wp_enqueue_script('addBreedRow',plugin_dir_url( __FILE__ ) . 'js/addBreedRow.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('addBreedRow',plugin_dir_url( __FILE__ ) . 'js/addBreedRow.js',array('jquery'),$this->version, true);
 
-    wp_enqueue_script('changeAge',plugin_dir_url( __FILE__ ) . 'js/changeAge.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('changeAge',plugin_dir_url( __FILE__ ) . 'js/changeAge.js',array('jquery', 'micerule-select2'),$this->version, true);
 
-    wp_enqueue_script('showPSelect',plugin_dir_url( __FILE__ ) . 'js/showPSelect.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('showPSelect',plugin_dir_url( __FILE__ ) . 'js/showPSelect.js',array('jquery'),$this->version, true);
 
-    wp_enqueue_script('addShortcode',plugin_dir_url( __FILE__ ) . 'js/addShortcode.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('addShortcode',plugin_dir_url( __FILE__ ) . 'js/addShortcode.js',array('jquery'),$this->version, true);
 
-    wp_enqueue_script('popover',plugin_dir_url( __FILE__ ) . 'js/bootstrap-popover.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('popover',plugin_dir_url( __FILE__ ) . 'js/bootstrap-popover.js',array('jquery'),$this->version, true);
 
     //-----------------------checkUpdate-----------------------
-    wp_enqueue_script('checkUpdate',plugin_dir_url( __FILE__ ) . 'js/checkUpdate.js',array('jquery'),$this->plugin_name, true);
+    wp_enqueue_script('checkUpdate',plugin_dir_url( __FILE__ ) . 'js/checkUpdate.js',array('jquery'),$this->version, true);
 
-    $title_nonce = wp_create_nonce('checkUpdate');
+    $title_nonce = wp_create_nonce('micerule_admin');
     wp_localize_script('checkUpdate','my_ajax_obj',array(
       'ajax_url' => admin_url('admin-ajax.php'),
       'nonce'    => $title_nonce,
@@ -161,35 +170,55 @@ class Micerule_Tables_Admin{
 
   //ajax call functions
 
+  //All of these belong to the Season Results and Breed Settings pages, so require the same capability as those menus
+  private function verifyAdminRequest(){
+    check_ajax_referer('micerule_admin');
+    if(!current_user_can('manage_options'))
+      wp_die(-1, 403);
+  }
+
   public function deleteIcon(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/deleteIcon.php';
   }
 
   public function uploadFiles(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/uploadFiles.php';
   }
 
   public function getUploads(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/getUploads.php';
   }
 
   public function addBreed(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/addBreed.php';
   }
 
   public function updateBreed(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/updateBreed.php';
   }
 
   public function deleteBreed(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/deleteBreed.php';
   }
 
   public function tableCreate(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/micerule-tableCreate.php';
   }
 
+  public function updateTable(){
+    $this->verifyAdminRequest();
+    require_once plugin_dir_path(__FILE__) . 'partials/micerule-updateTable.php';
+  }
+
   public function deleteTable(){
+    $this->verifyAdminRequest();
     require_once plugin_dir_path(__FILE__) . 'partials/micerule-deleteTable.php';
   }
 
@@ -253,26 +282,31 @@ class Micerule_Tables_Admin{
     }
 
     function micerule_save_metabox_data($post_id){
-      global $post;
+      //save_post also fires for revisions and for posts saved from code, only handle the post submitted from the edit screen
+      if(!isset($_POST['post_ID']) || (int) $_POST['post_ID'] !== (int) $post_id) return;
+      if(!defined('EM_POST_TYPE_EVENT')) return; //Events Manager is not active
+      if(!in_array(get_post_type($post_id), array(EM_POST_TYPE_EVENT, EM_POST_TYPE_LOCATION), true)) return;
+      if(!current_user_can('edit_post', $post_id)) return;
 
-      if(isset($post->ID)){
-          ResultTable::saveTableData($post->ID, $_POST['micerule_table_data']);
-          echo(var_dump($_POST['micerule_table_data']));
-          ResultTable::saveOptionalTableData($post->ID, $_POST['micerule_table_data_optional']);
-          
-          $judgesService = new JudgesService(new JudgesRepository($post->ID), new JudgesSectionsRepository($post->ID));
-          $judgesService->saveEventJudges($post->ID, $_POST['judge_data']);
+      if(isset($_POST['micerule_table_data']))
+        ResultTable::saveTableData($post_id, $_POST['micerule_table_data']);
 
-          // ResultTable::convertPostmeta();
-          // EventJudgesHelper::convertPostMeta();
-          
-          if(isset($_POST['micerule_table_location_secretaries_names']))
-            LocationSecretariesService::saveLocationSecretaryNames($post->ID, $_POST['micerule_table_location_secretaries_names']);
+      if(isset($_POST['micerule_table_data_optional']))
+        ResultTable::saveOptionalTableData($post_id, $_POST['micerule_table_data_optional']);
 
-          if(isset($_POST['micerule_table_data_deadline']))
-            EventDeadlineService::saveEventDeadline($post->ID, $_POST['micerule_table_data_deadline']);              
+      if(isset($_POST['judge_data'])){
+        $judgesService = new JudgesService(new JudgesRepository($post_id), new JudgesSectionsRepository($post_id));
+        $judgesService->saveEventJudges($post_id, $_POST['judge_data']);
       }
-      
+
+      // ResultTable::convertPostmeta();
+      // EventJudgesHelper::convertPostMeta();
+
+      if(isset($_POST['micerule_table_location_secretaries']))
+        LocationSecretariesService::saveLocationSecretaries($post_id, $_POST['micerule_table_location_secretaries']);
+
+      if(isset($_POST['micerule_table_data_deadline']))
+        EventDeadlineService::saveEventDeadline($post_id, $_POST['micerule_table_data_deadline']);
     }
   }
 

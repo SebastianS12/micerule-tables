@@ -3,18 +3,16 @@
 class JudgesReportViewModel{
     public string $showName;
     public string $date;
-    public string $userName;
     public bool $canAdmin;
     public array $judgeGeneral;
     public array $classReports;
     public array $challengeReports;
     public array $optionalClassReports;
 
-    public function __construct(string $showName, string $date, string $userName, bool $canAdmin)
+    public function __construct(string $showName, string $date, bool $canAdmin)
     {
         $this->showName = $showName;
         $this->date = $date;
-        $this->userName = $userName;
         $this->canAdmin = $canAdmin;
         $this->judgeGeneral = array();
         $this->classReports = array();
@@ -22,7 +20,7 @@ class JudgesReportViewModel{
         $this->optionalClassReports = array();
     }
 
-    public function addJudgeComment(string $judge, int $judgeID, ?int $commentID, string $comment): void
+    public function addJudgeComment(string $judge, int $judgeID, ?int $commentID, string $comment, bool $isCurrentUser): void
     {
         if(!isset($this->judgeGeneral[$judge])){
             $this->judgeGeneral[$judge] = array();
@@ -33,6 +31,7 @@ class JudgesReportViewModel{
         $judgeData['judgeID'] = $judgeID;
         $judgeData['commentID'] = $commentID;
         $judgeData['comment'] = $comment;
+        $judgeData['isCurrentUser'] = $isCurrentUser;
         $judgeData['sections'] = array();
 
         $this->judgeGeneral[$judge] = $judgeData;

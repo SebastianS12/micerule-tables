@@ -58,7 +58,8 @@ function submitReport(buttonElement){
       }, 3000);
     },
     error: function (XMLHttpRequest, textStatus, errorThrown) {
-      console.log(errorThrown);
+      $("#spinner-div").hide();
+      alert(errorThrown);
     }
   });
 }

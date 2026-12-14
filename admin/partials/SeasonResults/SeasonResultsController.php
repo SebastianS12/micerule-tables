@@ -24,6 +24,11 @@ class SeasonResultsController{
         $seasonResultsModel->createSeasonTable($dateFrom, $dateTo);
     }
 
+    public static function updateSeasonTableVisibility($id, $visible){
+        $seasonResultsModel = new SeasonResultsModel();
+        return $seasonResultsModel->updateSeasonTableVisibility($id, $visible);
+    }
+
     public static function deleteSeasonTable($id){
         $seasonResultsModel = new SeasonResultsModel();
         $seasonResultsModel->deleteSeasonTable($id);

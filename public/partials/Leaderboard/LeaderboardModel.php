@@ -30,7 +30,7 @@ class LeaderboardModel{
     }
 
     public function getPreviousSeasonDates($currentSeasonStartDate){
-        return $this->wpdb->get_row("SELECT dateFrom, dateTo FROM ".$this->seasonResultTable." WHERE dateTo < ".$currentSeasonStartDate." ORDER BY dateTo DESC LIMIT 1", ARRAY_A);
+        return $this->wpdb->get_row("SELECT dateFrom, dateTo FROM ".$this->seasonResultTable." WHERE seasonTable = 1 AND dateTo < ".$currentSeasonStartDate." ORDER BY dateTo DESC LIMIT 1", ARRAY_A);
     }
 
     public function getBISVarietyTimesWon($seasonStartDate, $seasonEndDate){

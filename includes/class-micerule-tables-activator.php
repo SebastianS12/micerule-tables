@@ -73,6 +73,7 @@ class Micerule_Tables_Activator {
 			event_post_id bigint(20) unsigned NOT NULL,
 			judge_no int unsigned NOT NULL,
 			judge_name text,
+			user_id bigint(20) unsigned NULL,
 			PRIMARY KEY  (id)
 			) $charset_collate; ";
 		dbDelta($sql_create_event_judges_table);

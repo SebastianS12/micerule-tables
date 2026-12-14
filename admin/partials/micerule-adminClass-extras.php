@@ -1,40 +1,13 @@
 <?php
 
-//Google Charts+ ddslick dependencies+ popover, adds to html head
-function hook_javascript() {
-  ?>
-  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-
-  <script type="text/javascript" src="https://cdn.rawgit.com/prashantchaudhary/ddslick/master/jquery.ddslick.min.js"></script>
-  <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
-
-  <script src="https://leafo.net/sticky-kit/src/jquery.sticky-kit.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-
-  <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/themes/smoothness/jquery-ui.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.13.2/jquery-ui.min.js"></script>
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
-  <!-- jQuery Modal -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.js"></script>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-modal/0.9.1/jquery.modal.min.css" />
-  <?php
-
-}
-add_action('wp_head', 'hook_javascript');
-add_action('admin_head', 'hook_javascript');
-
-
 //pagination on top, show results
 function event_pagination($output){
-  $string = str_replace('<span class="em-pagination"', '|<span class="em-pagination"', $output);
-  $paginationTop ="<span class = 'em-paginationTop'>".explode('|', $string)[1]."</span>".$output;
+  $paginationTag = '<span class="em-pagination"';
+  $parts = explode($paginationTag, $output);
+  //short lists have no pagination
+  if(count($parts) < 2) return $output;
 
-  return $paginationTop;
+  return "<span class = 'em-paginationTop'>".$paginationTag.$parts[1]."</span>".$output;
 }
 add_filter('em_events_output','event_pagination');
 

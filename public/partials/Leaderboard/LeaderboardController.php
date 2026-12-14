@@ -107,6 +107,7 @@ class LeaderboardController{
         $seasonDates = array();
         array_push($seasonDates, array("seasonStartDate" => $currentSeasonStartDate, "seasonEndDate" => time()));
         foreach($seasonData as $seasonEntry){
+            if($seasonEntry->seasonTable != 1) continue; //"Show on Leader Board" isn't checked
             array_push($seasonDates, array("seasonStartDate" => $seasonEntry->dateFrom, "seasonEndDate" => $seasonEntry->dateTo));
         }
 

@@ -1,32 +1,19 @@
 <?php
-global $wpdb;
 global $post;
 
-//Get all user names
-$users = (array) $wpdb->get_results("SELECT display_name FROM " .$wpdb->prefix."users ORDER BY display_name;");
-
-$locationSecretaryNames = LocationSecretariesService::getLocationSecretaries(LocationHelper::getIDFromLocationPostID($post->ID));
+$locationID = LocationHelper::getIDFromLocationPostID($post->ID);
+$locationSecretaryIDs = LocationSecretariesService::getUserIDs($locationID);
+$unlinkedNames = LocationSecretariesService::getUnlinkedNames($locationID);
+$linkedCount = count($locationSecretaryIDs);
 ?>
 <h3>Location Secretaries</h3>
-<select autocomplete = "off" name= "micerule_table_location_secretaries_names[]">
-  <option value=''>Please Select</option>
-  <?php
-
-  foreach($users as $user){ ?>
-    <option  value="<?php echo $user->display_name;?>" <?php if(isset($locationSecretaryNames[0])){ echo ($user->display_name == $locationSecretaryNames[0]) ? ' selected="selected"' : ''; }?>><?php echo $user->display_name;?></option>
-
-      <?php
-    }
-    ?>
-  </select>
-
-  <select autocomplete = "off" name= "micerule_table_location_secretaries_names[]">
+<?php for($i = 0; $i < max(2, $linkedCount + count($unlinkedNames)); $i++){
+  $unlinkedName = $unlinkedNames[$i - $linkedCount] ?? null; ?>
+  <select autocomplete = "off" name= "micerule_table_location_secretaries[]">
     <option value=''>Please Select</option>
-    <?php
-    foreach($users as $user){ ?>
-      <option  value="<?php echo $user->display_name;?>" <?php if(isset($locationSecretaryNames[1])){ echo ($user->display_name == $locationSecretaryNames[1]) ? ' selected="selected"' : ''; }?>><?php echo $user->display_name;?></option>
-
-        <?php
-      }
-      ?>
+    <?php if($unlinkedName !== null){ ?>
+      <option value="<?php echo esc_attr(LocationSecretariesService::KEEP_PREFIX.$unlinkedName); ?>" selected="selected"><?php echo esc_html($unlinkedName); ?> (no user account)</option>
+    <?php }
+    echo AccountLinkService::getUserOptionsHtml($locationSecretaryIDs[$i] ?? null); ?>
   </select>
+<?php } ?>
