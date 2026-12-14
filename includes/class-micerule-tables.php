@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.11';
+    $this->version = '2.12';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -105,6 +105,9 @@ class Micerule_Tables{
     foreach(ContentRestrictionController::getSanitizeHooks() as $hook){
       $this->loader->add_filter($hook, ContentRestrictionController::class, 'restoreMessage', 10, 2);
     }
+
+    //spam in the contact form
+    $this->loader->add_filter('wpforms_process_bypass_captcha', ContactSpamController::class, 'checkEntry', 10, 3);
 
     //before other plugins log or change the email
     $this->loader->add_filter('wp_mail', OfficesController::class, 'insertOfficerNames', 1);
