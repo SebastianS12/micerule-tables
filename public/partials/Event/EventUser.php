@@ -6,6 +6,8 @@ class EventUser {
 
   const juniorMemberShipRoles = array('pms_subscription_plan_13305', 'pms_subscription_plan_13305', 'pms_subscription_plan_13309', 'pms_subscription_plan_13307', 'pms_subscription_plan_13317');
 
+  const lifeMemberShipRoles = array('pms_subscription_plan_13320', 'pms_subscription_plan_13322');
+
   public static function isJuniorMember($userName){
     $isJuniorMember = false;
     $userObject = self::getUserObject($userName);
