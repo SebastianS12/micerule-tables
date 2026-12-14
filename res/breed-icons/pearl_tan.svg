@@ -1,0 +1,880 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 50 50">
+  <defs>
+    <clipPath id="g">
+      <path d="M3.897461,29.388672c-.666992,0-1.277344-.319336-1.719727-.898438l-.292969-.303711c-.751953-.764648-.745117-2.001953.015625-2.757812.537598-.53418,2.334961-2.317383,2.334961-2.317383,1.540527-1.563477,2.97168-3.015625,4.676758-3.734375,4.478027-1.885742,19.32666-6.864258,21.391602-7.474609l1.026855-.296875c.652344-.15918,1.355469-.242188,2.068848-.242188,4.14502,0,7.636719,2.662109,8.69043,6.625.989258,3.71582-.392578,7.538086-3.520508,9.735352-1.511719,1.077148-3.276367,1.650391-5.108398,1.663086-2.170898-.533203-4.39502-.84668-6.611816-.930664-.45752-.017578-.90625-.026367-1.346191-.026367-2.75,0-5.4375.322266-7.989258.957031H6.420898l-.366699-.061523-.510254-.078125-.066895.006836c-.414062.042969-.835938.079102-1.250977.115234l-.115723.009766c-.073242.006836-.143555.009766-.212891.009766ZM13.844727,21.499023c-1.844238,0-3.344727,1.461914-3.344727,3.257812v1.304688l4.075684,2.132812c.399414.22168,1.091797.306641,1.431641.306641,1.82373,0,3.484863-1.649414,3.484863-3.460938,0-1.249023-.548828-2.323242-1.506348-2.948242-.594238-.387695-1.276855-.592773-1.974121-.592773h-2.166992ZM7.633301,24.298828c-.848145,0-1.538574.691406-1.538574,1.541992s.69043,1.541992,1.538574,1.541992c.848633,0,1.539062-.691406,1.539062-1.541992s-.69043-1.541992-1.539062-1.541992Z" fill="none"/>
+    </clipPath>
+    <clipPath id="h">
+      <rect x="39" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="i">
+      <rect x="39" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="j">
+      <rect x="39" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="k">
+      <rect x="39" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="l">
+      <rect x="39" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="m">
+      <rect x="39" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="n">
+      <rect x="35" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="o">
+      <rect x="35" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="p">
+      <rect x="35" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="q">
+      <rect x="35" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="r">
+      <rect x="35" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="s">
+      <rect x="35" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="t">
+      <rect x="31" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="u">
+      <rect x="31" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="v">
+      <rect x="31" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="w">
+      <rect x="31" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="x">
+      <rect x="31" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="y">
+      <rect x="31" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="z">
+      <rect x="27" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="aa">
+      <rect x="27" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ab">
+      <rect x="27" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ac">
+      <rect x="27" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ad">
+      <rect x="27" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ae">
+      <rect x="27" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="af">
+      <rect x="23" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ag">
+      <rect x="23" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ah">
+      <rect x="23" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ai">
+      <rect x="23" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="aj">
+      <rect x="23" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ak">
+      <rect x="23" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="al">
+      <rect x="19" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="am">
+      <rect x="19" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="an">
+      <rect x="19" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ao">
+      <rect x="19" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ap">
+      <rect x="19" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="aq">
+      <rect x="19" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ar">
+      <rect x="15" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="as">
+      <rect x="15" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="at">
+      <rect x="15" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="au">
+      <rect x="15" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="av">
+      <rect x="15" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="aw">
+      <rect x="15" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ax">
+      <rect x="11" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ay">
+      <rect x="11" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="az">
+      <rect x="11" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ba">
+      <rect x="11" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bb">
+      <rect x="11" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bc">
+      <rect x="11" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bd">
+      <rect x="7" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="be">
+      <rect x="7" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bf">
+      <rect x="7" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bg">
+      <rect x="7" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bh">
+      <rect x="7" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bi">
+      <rect x="7" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bj">
+      <rect x="3" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bk">
+      <rect x="3" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bl">
+      <rect x="3" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bm">
+      <rect x="3" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bn">
+      <rect x="3" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bo">
+      <rect x="3" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bp">
+      <rect x="-1" y="9" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bq">
+      <rect x="-1" y="13" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="br">
+      <rect x="-1" y="17" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bs">
+      <rect x="-1" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bt">
+      <rect x="-1" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bu">
+      <rect x="-1" y="29" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bv">
+      <rect x="19" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bw">
+      <rect x="19" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bx">
+      <rect x="15" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="by">
+      <rect x="15" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="bz">
+      <rect x="11" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ca">
+      <rect x="11" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="cb">
+      <rect x="7" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="cc">
+      <rect x="7" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="cd">
+      <rect x="7" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="ce">
+      <rect x="7" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="cf">
+      <rect x="3" y="21" width="4" height="4" fill="none"/>
+    </clipPath>
+    <clipPath id="cg">
+      <rect x="3" y="25" width="4" height="4" fill="none"/>
+    </clipPath>
+  </defs>
+  <g isolation="isolate">
+    <g id="b" data-name="Mouse Body">
+      <path d="M16.007324,28.000977c-.332703,0-.915161-.091553-1.199829-.249878l-3.807556-1.992432v-1.001831c0-1.52063,1.269348-2.75769,2.84491-2.75769h2.16687c.599609,0,1.187988.17688,1.700928.511475.865662.564331,1.279663,1.52356,1.279663,2.529419,0,1.529419-1.417786,2.960938-2.984985,2.960938M33.401733,10.863037h-.002258c-.75592,0-1.49176.08728-2.208008.262085l-1.029297.297852c-2.015442.595825-16.909119,5.583984-21.444214,7.493164-1.805786.761841-3.310791,2.293823-4.8349,3.840942l-1.233582,1.22522c-.084229.081299-.561401.555054-1.101807,1.092041-.957764.951782-.966553,2.5-.019592,3.462646l.252319.256226c.497375.651733,1.234131,1.095947,2.116943,1.095947.084106,0,.169495-.004028.256165-.012329.455139-.039185.920044-.077881,1.375671-.125854.290466.047974.591309.08667.891602.13562h11.154236c2.038879-.512207,4.745483-.956421,7.927979-.956421.433655,0,.875977.008179,1.326843.025635,2.549011.097046,4.76825.484497,6.571106.930786,2.02533,0,3.90509-.649048,5.456116-1.753784,3.071716-2.158081,4.824615-6.109131,3.716431-10.273438-1.111877-4.179077-4.847839-6.996338-9.171753-6.996338" fill="#cecece"/>
+    </g>
+    <g id="d" data-name="Ears and Tail">
+      <path d="M16.007324,27.300781c-.292969,0-.732422-.09082-.859863-.162109l-3.447266-1.803711v-.578125c0-1.134766.961914-2.057617,2.144531-2.057617h2.166992c.463867,0,.919922.137695,1.318359.397461.611328.399414.961914,1.107422.961914,1.943359,0,1.162109-1.110352,2.260742-2.284668,2.260742Z" fill="#d1c09b"/>
+      <path d="M11.262817,14.631409c0-1.453308-1.178162-2.631409-2.631409-2.631409-1.453308,0-2.631409,1.178101-2.631409,2.631409v5.925598c.684204-1.106934,1.846375-2.094849,2.898865-2.540222.36145-.152649.73584-.302307,1.102417-.453735l1.01178-1.803162c0-.006897-.001587-.015076-.001648-.022034.157227-.337341.251404-.709717.251404-1.106445Z" fill="#d1c09b"/>
+      <path d="M47.984131,22.31366c-.744446-1.190125-1.771118-2.179382-2.901489-2.943359-.546814-.354919-1.116333-.665955-1.706055-.929321.277161,1.322754.293701,2.647156.069763,3.91571.720764.471191,1.355591,1.040649,1.83313,1.726746,1.041382,1.490356,1.398193,3.517334.910645,5.361938-.464478,1.848083-1.73822,3.47699-3.488953,4.283386-.87561.401123-1.861145.638794-2.866211.676636-.921631.042419-2.16272-.154236-3.292603-.231995l-13.791748-1.253845c-2.355164-.335144-4.986511.017334-7.134033,1.191467-2.17926,1.144775-3.909363,3.023499-4.932312,5.210693-.109619.241455-.013794.534424.22467.656799.245728.126099.54718.029114.673279-.216614,1.02179-1.945374,2.666687-3.55957,4.626465-4.472351,1.97644-.93988,4.151062-1.151001,6.34552-.744019l13.721252,1.887756,1.715271.235962c.53241.076965,1.233459.177979,1.880493.170837,1.302795.009949,2.618591-.229248,3.866211-.732788,2.518127-1.012695,4.48053-3.270447,5.254761-5.864441.808289-2.58905.484741-5.5448-1.008057-7.929199Z" fill="#d1c09b"/>
+    </g>
+    <g id="f" data-name="Ticking">
+      <g opacity=".6">
+        <g clip-path="url(#g)">
+          <g clip-path="url(#h)">
+            <rect x="41.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="38.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="39.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="40.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#i)">
+            <rect x="41.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="38.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="39.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="40.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#j)">
+            <rect x="41.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="38.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="39.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="40.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#k)">
+            <rect x="41.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="38.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="39.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="40.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#l)">
+            <rect x="41.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="38.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="39.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="40.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#m)">
+            <rect x="41.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="38.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="39.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="40.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#n)">
+            <rect x="37.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="34.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="35.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="36.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#o)">
+            <rect x="37.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="34.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="35.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="36.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#p)">
+            <rect x="37.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="34.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="35.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="36.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#q)">
+            <rect x="37.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="34.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="35.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="36.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#r)">
+            <rect x="37.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="34.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="35.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="36.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#s)">
+            <rect x="37.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="34.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="35.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="36.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#t)">
+            <rect x="33.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="30.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="31.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="32.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#u)">
+            <rect x="33.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="30.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="31.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="32.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#v)">
+            <rect x="33.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="30.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="31.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="32.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#w)">
+            <rect x="33.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="30.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="31.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="32.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#x)">
+            <rect x="33.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="30.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="31.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="32.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#y)">
+            <rect x="33.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="30.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="31.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="32.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#z)">
+            <rect x="29.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="26.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="27.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="28.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#aa)">
+            <rect x="29.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="26.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="27.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="28.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ab)">
+            <rect x="29.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="26.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="27.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="28.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ac)">
+            <rect x="29.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="26.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="27.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="28.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ad)">
+            <rect x="29.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="26.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="27.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="28.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ae)">
+            <rect x="29.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="26.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="27.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="28.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#af)">
+            <rect x="25.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="22.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="23.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="24.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ag)">
+            <rect x="25.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="22.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="23.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="24.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ah)">
+            <rect x="25.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="22.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="23.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="24.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ai)">
+            <rect x="25.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="22.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="23.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="24.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#aj)">
+            <rect x="25.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="22.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="23.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="24.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ak)">
+            <rect x="25.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="22.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="23.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="24.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#al)">
+            <rect x="21.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#am)">
+            <rect x="21.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#an)">
+            <rect x="21.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ao)">
+            <rect x="21.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ap)">
+            <rect x="21.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#aq)">
+            <rect x="21.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ar)">
+            <rect x="17.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#as)">
+            <rect x="17.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#at)">
+            <rect x="17.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#au)">
+            <rect x="17.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#av)">
+            <rect x="17.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#aw)">
+            <rect x="17.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ax)">
+            <rect x="13.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ay)">
+            <rect x="13.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#az)">
+            <rect x="13.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ba)">
+            <rect x="13.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bb)">
+            <rect x="13.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bc)">
+            <rect x="13.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bd)">
+            <rect x="9.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#be)">
+            <rect x="9.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bf)">
+            <rect x="9.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bg)">
+            <rect x="9.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bh)">
+            <rect x="9.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bi)">
+            <rect x="9.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bj)">
+            <rect x="5.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="12.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bk)">
+            <rect x="5.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="16.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bl)">
+            <rect x="5.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="20.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bm)">
+            <rect x="5.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bn)">
+            <rect x="5.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bo)">
+            <rect x="5.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="32.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bp)">
+            <rect x="1.999971" y="12.000115" width="1" height="1" opacity=".2"/>
+            <g>
+              <rect x="-.000029" y="10.000115" width="1" height="1" opacity=".2"/>
+              <rect x=".999971" y="10.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bq)">
+            <rect x="1.999971" y="16.000115" width="1" height="1" opacity=".2"/>
+            <g>
+              <rect x="-.000029" y="14.000115" width="1" height="1" opacity=".2"/>
+              <rect x=".999971" y="14.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#br)">
+            <rect x="1.999971" y="20.000115" width="1" height="1" opacity=".2"/>
+            <g>
+              <rect x="-.000029" y="18.000115" width="1" height="1" opacity=".2"/>
+              <rect x=".999971" y="18.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bs)">
+            <rect x="1.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <g>
+              <rect x="-.000029" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x=".999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bt)">
+            <rect x="1.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <g>
+              <rect x="-.000029" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x=".999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bu)">
+            <rect x="1.999971" y="32.000115" width="1" height="1" opacity=".2"/>
+            <g>
+              <rect x="-.000029" y="30.000115" width="1" height="1" opacity=".2"/>
+              <rect x=".999971" y="30.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bv)">
+            <rect x="21.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bw)">
+            <rect x="21.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="18.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="19.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="20.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bx)">
+            <rect x="17.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#by)">
+            <rect x="17.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="14.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="15.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="16.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#bz)">
+            <rect x="13.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ca)">
+            <rect x="13.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="10.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="11.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="12.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#cb)">
+            <rect x="9.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#cc)">
+            <rect x="9.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#cd)">
+            <rect x="9.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#ce)">
+            <rect x="9.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="6.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="7.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="8.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#cf)">
+            <rect x="5.999971" y="24.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="24.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="22.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="22.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+          <g clip-path="url(#cg)">
+            <rect x="5.999971" y="28.000115" width="1" height="1" opacity=".2"/>
+            <rect x="2.999971" y="28.000115" width="1" height="1" fill="#fff"/>
+            <g>
+              <rect x="3.999971" y="26.000115" width="1" height="1" opacity=".2"/>
+              <rect x="4.999971" y="26.000115" width="1" height="1" fill="#fff"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="cj" data-name="Eye">
+      <path d="M9.980042,30c3.847473-.835976,8.210083-1.558044,13.021393-1.985657,6.116455-.54361,11.640289-.49424,16.38858-.174377-.169983.140015-.349976.27002-.530029.400024-1.549988,1.109985-3.429993,1.76001-5.459961,1.76001-1.799988-.450012-4.02002-.840027-6.570007-.930054-3.76001-.149963-6.940002.350037-9.25.930054h-7.599976Z" fill="#dc6700"/>
+      <circle cx="7.633433" cy="25.840965" r="1.038732" mix-blend-mode="multiply"/>
+    </g>
+  </g>
+</svg>
