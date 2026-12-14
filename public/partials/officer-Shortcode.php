@@ -21,16 +21,16 @@ function officerEmail($atts)
 
 function officerPhone($atts)
 {
-  return getOfficerHtml($atts, fn($office) => OfficesService::getHolderPhones($office));
+  return getOfficerHtml($atts, fn($office) => OfficesService::getHolderPhones($office), fn($phone) => PhoneNumberService::getHtml($phone));
 }
 
 //Vacant and unknown offices show nothing
-function getOfficerHtml($atts, callable $getDetails): string
+function getOfficerHtml($atts, callable $getDetails, ?callable $escape = null): string
 {
   $office = Office::tryFrom(is_array($atts) ? ($atts[0] ?? "") : "");
   if($office === null) return "";
 
-  return esc_html(implode(", ", $getDetails($office)));
+  return implode(", ", array_map($escape ?? 'esc_html', $getDetails($office)));
 }
 
 add_shortcode('officer', 'officerName');

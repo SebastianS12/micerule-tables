@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.4';
+    $this->version = '2.5';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -87,6 +87,7 @@ class Micerule_Tables{
 
     //before other plugins log or change the email
     $this->loader->add_filter('wp_mail', OfficesController::class, 'insertOfficerNames', 1);
+    $this->loader->add_filter('wppb_userlisting_user_meta_value', PhoneNumberService::class, 'formatUserListingValue', 10, 2);
   }
 
   public function initRouter(): void
