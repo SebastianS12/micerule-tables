@@ -14,7 +14,7 @@ class OfficesView{
         $html .= "<li class='wppb-form-field wppb-heading'><h4 class='extra_field_heading'>Offices</h4></li>";
         $html .= "<li class='wppb-form-field wppb-checkbox micerule-offices'>";
         foreach($takenOffices as $office){
-            $html .= "<span class='wppb-form-error'>".esc_html($office->getDisplayString())." is already assigned to ".esc_html(self::getHolderNames($office)).".</span>";
+            $html .= "<span class='wppb-form-error'>".esc_html($office->getDisplayString())." is already assigned to ".esc_html(implode(", ", OfficesService::getHolderNames($office))).".</span>";
         }
         $html .= "<ul class='wppb-checkboxes'>";
         foreach(Office::cases() as $office){
@@ -46,11 +46,6 @@ class OfficesView{
         $html .= "<label for='".$id."' class='wppb-rc-value'>".esc_html($label)."</label>".$suffixHtml."</li>";
 
         return $html;
-    }
-
-    private static function getHolderNames(Office $office): string
-    {
-        return implode(", ", array_map(fn($holder) => html_entity_decode($holder->display_name, ENT_QUOTES), OfficesService::getHolders($office)));
     }
 
     private static function getName(WP_User $user): string

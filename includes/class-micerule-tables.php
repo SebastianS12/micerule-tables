@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.2';
+    $this->version = '2.3';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -84,6 +84,9 @@ class Micerule_Tables{
     $this->loader->add_filter('wppb_after_form_fields', OfficesController::class, 'appendFields');
     $this->loader->add_action('wppb_edit_profile_success', OfficesController::class, 'saveFields', 10, 3);
     $this->loader->add_filter('wppb_edit_other_users_dropdown_query_args', OfficesController::class, 'includeAdministrators', 10, 2);
+
+    //before other plugins log or change the email
+    $this->loader->add_filter('wp_mail', OfficesController::class, 'insertOfficerNames', 1);
   }
 
   public function initRouter(): void

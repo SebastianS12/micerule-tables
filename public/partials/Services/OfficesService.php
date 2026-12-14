@@ -46,6 +46,11 @@ class OfficesService{
         return array_values(array_filter(array_map('get_userdata', $userIDs)));
     }
 
+    public static function getHolderNames(Office $office): array
+    {
+        return array_map(fn($holder) => html_entity_decode($holder->display_name, ENT_QUOTES), self::getHolders($office));
+    }
+
     public static function holdsOffice(int $userID, Office $office): bool
     {
         return in_array($userID, self::getHolderIDs($office), true);
