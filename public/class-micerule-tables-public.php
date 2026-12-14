@@ -119,6 +119,7 @@ require_once plugin_dir_path(__FILE__) . 'partials/Services/EventDeadlineService
 require_once plugin_dir_path(__FILE__) . 'partials/Services/LocationSecretariesService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/AccountLinkService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/OfficesService.php';
+require_once plugin_dir_path(__FILE__) . 'partials/Services/PhoneNumberService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/ShowOptionsService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/ShowClassesService.php';
 require_once plugin_dir_path(__FILE__) . 'partials/Services/IndicesService.php';
