@@ -335,7 +335,6 @@ class Micerule_Tables_Admin{
       'normal'   => join( ",", array(
         'em-event-where',
         'em-event-when',
-        'acf-group_5c63295147efb',
         'em-event-micerule-table-deadline',
         'em-event-micerule-table',
         'em-event-micerule-cup-show',
