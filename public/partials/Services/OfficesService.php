@@ -46,9 +46,34 @@ class OfficesService{
         return array_values(array_filter(array_map('get_userdata', $userIDs)));
     }
 
-    public static function getHolderNames(Office $office): array
+    public static function getHolderNames(Office $office, bool $withTitle = false): array
     {
-        return array_map(fn($holder) => html_entity_decode($holder->display_name, ENT_QUOTES), self::getHolders($office));
+        return array_map(function($holder) use ($withTitle){
+            $name = html_entity_decode($holder->display_name, ENT_QUOTES);
+            //Profile Builder stores the title in capital letters
+            $title = $withTitle ? ucfirst(strtolower(self::getProfileField($holder, 'title'))) : "";
+            return trim($title." ".$name);
+        }, self::getHolders($office));
+    }
+
+    public static function getHolderEmails(Office $office): array
+    {
+        return array_values(array_filter(array_map(fn($holder) => $holder->user_email, self::getHolders($office))));
+    }
+
+    //The mobile number is used if there is no phone number
+    public static function getHolderPhones(Office $office): array
+    {
+        return array_values(array_filter(array_map(
+            fn($holder) => self::getProfileField($holder, 'phone') ?: self::getProfileField($holder, 'mobile'),
+            self::getHolders($office)
+        )));
+    }
+
+    //Fields of the Profile Builder form "contact-info"
+    private static function getProfileField($user, string $key): string
+    {
+        return trim((string) get_user_meta((int) $user->ID, $key, true));
     }
 
     public static function holdsOffice(int $userID, Office $office): bool

@@ -261,3 +261,4 @@ require_once plugin_dir_path(__FILE__).'partials/registrationDeadline-Shortcode.
 require_once plugin_dir_path(__FILE__).'partials/classEditLink-Shortcode.php';
 require_once plugin_dir_path(__FILE__).'partials/registrationFee-Shortcode.php';
 require_once plugin_dir_path(__FILE__).'partials/officer-Shortcode.php';
+require_once plugin_dir_path(__FILE__).'partials/membershipRates-Shortcode.php';
