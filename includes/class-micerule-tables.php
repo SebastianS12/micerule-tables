@@ -9,7 +9,7 @@ class Micerule_Tables{
 
   public function __construct(){
     $this->plugin_name = 'micerule_tables';
-    $this->version = '2.6';
+    $this->version = '2.7';
     $this->define_constants();
     $this->load_dependencies();
     $this->define_admin_hooks();
@@ -93,6 +93,13 @@ class Micerule_Tables{
       $this->loader->add_filter('pms_output_subscription_plan_'.$action, AccountTabsController::class, 'hideActionOfOtherUser', 100);
     }
     $this->loader->add_filter('pms_output_subscription_plan_action_abandon', AccountTabsController::class, 'replaceActionOfOtherUser', 100, 3);
+
+    //sorting and tags for the user listings of Profile Builder
+    $this->loader->add_filter('wppb_default_sorting_criteria', UserListingController::class, 'addSortingCriteria');
+    $this->loader->add_filter('wppb_userlisting_user_query_args', UserListingController::class, 'setQueryArgs');
+    $this->loader->add_action('pre_user_query', UserListingController::class, 'sortLifeMembersFirst');
+    $this->loader->add_filter('wppb_userlisting_get_merge_tags', UserListingController::class, 'addMergeTags', 10, 2);
+    $this->loader->add_filter('mustache_variable_member_since', UserListingController::class, 'getMemberSince', 10, 4);
 
     //before other plugins log or change the email
     $this->loader->add_filter('wp_mail', OfficesController::class, 'insertOfficerNames', 1);
