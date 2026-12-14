@@ -1,0 +1,112 @@
+/* !important: the theme styles all inputs and buttons */
+.table-search {
+	margin-bottom: 24px;
+}
+
+.table-search-box {
+	position: relative;
+	display: flex;
+	align-items: center;
+	max-width: 480px;
+	height: 48px;
+	background: #fff;
+	border-radius: 24px;
+	color: #171717;
+}
+
+.table-search-box:focus-within {
+	outline: 2px solid #ba8727;
+	outline-offset: 2px;
+}
+
+.table-search-icon {
+	position: absolute;
+	left: 16px;
+	flex: none;
+	pointer-events: none;
+}
+
+.table-search-input[type="search"] {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: 1;
+	width: 100% !important;
+	height: 48px !important;
+	margin: 0 !important;
+	padding: 0 48px !important;
+	border: 0 !important;
+	border-radius: 24px !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	outline: 0 !important;
+	color: #171717 !important;
+	font-size: 18px !important; /* iOS zooms into inputs below 16px */
+	line-height: normal;
+}
+
+.table-search-input::placeholder {
+	color: #666;
+	opacity: 1;
+}
+
+.table-search-input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.table-search .table-search-clear {
+	position: absolute !important;
+	right: 4px;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	width: 40px !important;
+	height: 40px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	border-radius: 50% !important;
+	background: transparent !important;
+	color: #171717 !important;
+	cursor: pointer;
+}
+
+.table-search-clear svg {
+	flex: none;
+	width: 20px !important;
+	height: 20px !important;
+	max-width: none;
+}
+
+.table-search .table-search-clear::after {
+	content: none !important;
+}
+
+.table-search .table-search-clear:hover,
+.table-search .table-search-clear:focus-visible {
+	background: #e5e5e5 !important;
+}
+
+.table-search-empty {
+	margin: 24px 0 0;
+	padding: 0;
+	font-size: 18px;
+}
+
+/* for screen readers only */
+.table-search-status {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.table-search[hidden],
+.table-search [hidden],
+.table-search .table-search-clear[hidden],
+table[hidden],
+table tr[hidden] {
+	display: none !important;
+}
