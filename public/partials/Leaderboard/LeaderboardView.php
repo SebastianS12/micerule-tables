@@ -61,6 +61,12 @@ class LeaderboardView
         return $html;
     }
 
+    public static function getSeasonCupWinnersHtml(int $seasonStartDate, int $seasonEndDate): string
+    {
+        $isCurrentSeason = $seasonStartDate >= (new SeasonResultsModel())->getCurrentSeasonDateFrom();
+        return CupShowsView::getSeasonHtml($seasonStartDate, $seasonEndDate, $isCurrentSeason, fn($name) => is_user_logged_in() ? esc_html($name) : self::getBlurredNameDiv());
+    }
+
     private static function getBlurredTableCells()
     {
         $html = "<td class = 'avatarCell'><img src = '" . RES_DIR_URL . "lock.svg' style = 'height:96px; width:96px'></td>";

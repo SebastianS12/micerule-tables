@@ -15,9 +15,21 @@ jQuery(document).ready(function($){
     $("#seasonSelect").on('change',function(){
       appendLeaderBoardData();
     });
+
+    //link of the cup winners, shown while the current season has none. The seasons are sorted from newest to oldest
+    $(document).on('click', '.previous-season', function(event){
+      event.preventDefault();
+      var cups = document.getElementById("lbCups");
+      var position = cups.getBoundingClientRect().top;
+      $("#seasonSelect").prop("selectedIndex", 1);
+      //the other tables change their height, stay at the cup winners
+      appendLeaderBoardData(function(){
+        window.scrollBy({top: document.getElementById("lbCups").getBoundingClientRect().top - position, behavior: "instant"});
+      });
+    });
   }
 
-  function appendLeaderBoardData(){
+  function appendLeaderBoardData(onLoaded){
     var time = $("#seasonSelect").val();
     jQuery.ajax({
       type: 'POST',
@@ -36,10 +48,12 @@ jQuery(document).ready(function($){
         chartMobileLegendHtml = data.split("||")[4];
   
         $("#lbSectionLeaders").replaceWith(data.split("||")[5]);
+        $("#lbCups").replaceWith(data.split("||")[6]);
   
         if(window.innerWidth<767){
           $(window).trigger('resize');
         }
+        if(typeof onLoaded === "function") onLoaded();
       },
       error: function (XMLHttpRequest, textStatus, errorThrown) {
         alert(errorThrown);
