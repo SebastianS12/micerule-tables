@@ -65,7 +65,7 @@ class OfficesController{
         foreach(array('subject', 'message') as $part){
             if(!isset($mail[$part]) || !is_string($mail[$part])) continue;
 
-            $mail[$part] = preg_replace_callback('/\[officer [a-z_]+\]/', function($match) use ($part){
+            $mail[$part] = preg_replace_callback('/\[officer [a-z_]+(?: with_title)?\]/', function($match) use ($part){
                 $name = do_shortcode($match[0]);
                 return ($part === 'subject') ? html_entity_decode($name, ENT_QUOTES) : $name; //subjects are plain text
             }, $mail[$part]);
