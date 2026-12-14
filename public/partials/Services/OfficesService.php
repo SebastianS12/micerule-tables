@@ -55,6 +55,19 @@ class OfficesService{
         }, self::getHolders($office));
     }
 
+    //As in the Year Book: "S Smith", "Mrs A Smith"
+    public static function getShortName(WP_User $user): string
+    {
+        $lastName = self::getProfileField($user, 'last_name');
+        if($lastName === "") return html_entity_decode($user->display_name, ENT_QUOTES);
+
+        $title = ucfirst(strtolower(self::getProfileField($user, 'title')));
+        $firstNames = preg_split('/\s+/u', self::getProfileField($user, 'first_name'), -1, PREG_SPLIT_NO_EMPTY);
+        $initials = array_map(fn($name) => mb_strtoupper(mb_substr($name, 0, 1)), $firstNames);
+
+        return html_entity_decode(implode(" ", array_filter(array(($title === "Mr") ? "" : $title, ...$initials, $lastName))), ENT_QUOTES);
+    }
+
     public static function getHolderEmails(Office $office): array
     {
         return array_values(array_filter(array_map(fn($holder) => $holder->user_email, self::getHolders($office))));
@@ -138,6 +151,7 @@ class OfficesService{
         if(!self::hasFreeSeat($office)) return false;
 
         self::storeHolderIDs($office, array_merge(self::getHolderIDs($office), array($userID)));
+        OfficeTermsService::open($userID, $office);
         return true;
     }
 
@@ -146,6 +160,7 @@ class OfficesService{
         if(!self::holdsOffice($userID, $office)) return;
 
         self::storeHolderIDs($office, array_values(array_diff(self::getHolderIDs($office), array($userID))));
+        OfficeTermsService::close(get_userdata($userID), $office);
     }
 
     private static function getHolderIDs(Office $office): array

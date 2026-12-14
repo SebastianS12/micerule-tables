@@ -1,0 +1,29 @@
+/* Same lines as the list of members. !important: the theme styles all tables */
+.officer-history {
+	width: 100%;
+	margin: 0 !important;
+	border: 0 !important;
+	border-collapse: collapse;
+	font-size: 18px;
+}
+
+.officer-history td {
+	padding: 6px 12px 6px 0 !important;
+	border: 0 !important;
+	border-bottom: 1px solid currentColor !important;
+	line-height: 1.4em;
+	text-align: left;
+}
+
+/* years stay on one line and align */
+.officer-history td:first-child {
+	width: 7.5em;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 767px) {
+	.officer-history {
+		font-size: 16px;
+	}
+}

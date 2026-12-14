@@ -52,6 +52,12 @@ class OfficesController{
         }
     }
 
+    //hook: delete_user, the account still exists
+    public static function releaseOffices($userID): void
+    {
+        foreach(OfficesService::getOffices((int) $userID) as $office) OfficesService::unassign((int) $userID, $office);
+    }
+
     //hook: wppb_edit_other_users_dropdown_query_args, administrators can hold an office as well
     public static function includeAdministrators($queryArgs, $formName)
     {
