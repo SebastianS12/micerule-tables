@@ -123,7 +123,7 @@ jQuery(document).ready(function ($) {
             location.reload();
           },
           error: function (XMLHttpRequest, textStatus, errorThrown) {
-            alert(errorThrown);
+            alert(XMLHttpRequest.responseText || errorThrown);
           }
         });
       }
