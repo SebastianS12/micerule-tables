@@ -11,19 +11,14 @@ global $post;
 $id = $_POST['id'];
 $name = $_POST['name'];
 $colour = $_POST['colour'];
-$iconURL = $_POST['iconURL'];
+$iconURL = $_POST['iconURL'] ?? null;
 $cssClass = "";
 $section = $_POST['section'];
 //css_Class based on upload path
 if (!isset($iconURL)) {
-  $upload_dir= BREED_ICONS_DIR.basename($_FILES["file"]["name"]);
-  //Check if file is already uploaded
-  if( !file_exists($upload_dir)){
-    //file is not yet uploaded, so we upload it
-    move_uploaded_file($_FILES['file']['tmp_name'], $upload_dir);
-  }
-  
-  $iconURL= BREED_ICONS_DIR_URL.basename($_FILES["file"]["name"]); 
+  $iconURL = BreedIcons::upload($_FILES["file"] ?? array());
+  if ($iconURL === null)
+    wp_die("The icon could not be uploaded. Only svg and png files are allowed.", 400);
 }
 $cssClass = basename($iconURL,".".pathinfo($iconURL)['extension']);
 

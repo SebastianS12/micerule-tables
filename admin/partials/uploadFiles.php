@@ -5,15 +5,12 @@
 *
 */
 
-global $post;
-
-foreach ($_FILES as $value) { //go through selected files
-  $upload_dir = BREED_ICONS_DIR.basename($value["name"]);
-  //Check if file is already uploaded
-  if (!file_exists($upload_dir)) {
-    //file is not yet uploaded, so we upload it
-    move_uploaded_file($value['tmp_name'], $upload_dir);
-  }
+$failed = array();
+foreach ($_FILES as $file) { //go through selected files
+  if (BreedIcons::upload($file) === null) $failed[] = sanitize_file_name(wp_unslash($file["name"]));
 }
+
+if (count($failed) > 0)
+  wp_die(esc_html("These icons could not be uploaded: ".implode(", ", $failed).". Only svg and png files are allowed."), 400);
 
 wp_die();
